@@ -196,4 +196,47 @@ test.describe('website alignment and contrast regressions', () => {
     const [cardRect, gridRect] = await Promise.all([card.boundingBox(), grid.boundingBox()]);
     expect(gridRect!.y - (cardRect!.y + cardRect!.height)).toBeGreaterThanOrEqual(12);
   });
+
+  test('French xlarge muscle group and area buttons fit inside picker card and mobile sheet', async ({ page }) => {
+    await page.addInitScript(seedWorkspace, {
+      language: 'fr',
+      neuroLift_web_theme: 'light',
+      neuroLift_fontSize: 'xlarge',
+      neuroLift_accent: 'red',
+      neuroLift_tracker_phase: 'selection',
+      neuroLift_tracker_muscles: JSON.stringify(['Shoulders']),
+      ui_picker_muscle: JSON.stringify('Shoulders'),
+      ui_picker_subgroup: JSON.stringify('Front Delts'),
+    });
+
+    for (const viewport of [
+      { width: 1280, height: 900 },
+      { width: 1440, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.goto('/#tracker');
+      const container = page.locator('.web-picker-groups');
+      await expect(container).toBeVisible();
+      const containerRect = await container.boundingBox();
+      const buttons = container.locator('.exercise-group-selector button');
+      expect(await buttons.count()).toBeGreaterThan(0);
+      for (const button of await buttons.all()) {
+        const overflow = await button.evaluate((el) => el.scrollWidth - el.clientWidth);
+        const btnRect = await button.boundingBox();
+        expect(overflow).toBeLessThanOrEqual(1);
+        expect(btnRect!.x).toBeGreaterThanOrEqual(containerRect!.x - 1);
+        expect(btnRect!.x + btnRect!.width).toBeLessThanOrEqual(containerRect!.x + containerRect!.width + 1);
+      }
+    }
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/#tracker');
+    await page.locator('.web-mobile-filters').click();
+    const sheetButtons = page.locator('.web-modal-backdrop .exercise-group-selector button');
+    await expect(sheetButtons.first()).toBeVisible();
+    for (const button of await sheetButtons.all()) {
+      const overflow = await button.evaluate((el) => el.scrollWidth - el.clientWidth);
+      expect(overflow).toBeLessThanOrEqual(1);
+    }
+  });
 });

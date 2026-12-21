@@ -2,6 +2,16 @@
 
 Last reviewed: **2026-12-21**. Read `AGENTS.md` first on recovery.
 
+### Exercise picker muscle/area label overflow fix (FR) — 2026-12-21
+
+Owner screenshot in French (`red` accent) showed long muscle group/area labels (`Abdominaux`, `Deltoïde Antérieur`, `Deltoïde Postérieur`) overflowing past their buttons inside the 2-column desktop `ExerciseGroupSelector` card (`~86px` per column inside `220px`).
+
+- **`components/ui/ExerciseGroupSelector.tsx`:** Switched stacked desktop `[role="group"]` grids from `lg:grid-cols-2` to `lg:grid-cols-1`, with full-width start-aligned buttons (`px-3 py-2.5 whitespace-normal break-words lg:w-full lg:text-start`).
+- **`components/web/website.css`:** Added `.website-redesign .exercise-group-selector button { min-width: 0; overflow-wrap: break-word; }` and widened the mobile filter sheet 2-column breakpoint from `380px` to `560px` so phones `390–560px` don't squeeze labels into 3 columns.
+- **`tests/browser/website-alignment.spec.ts`:** Added French `xlarge` font-size regression checking zero text overflow and container containment at `1280×900`, `1440×900`, and the `390×844` mobile filter sheet.
+- Verification: `npm run check` passed (typecheck, lint, **66/66** unit tests, production build); Chromium (`website-alignment`, `exercise-picker`, `platform-layout`, `gym-flow`) **46/46 passed**; mobile WebKit (`--grep-invert "failed finish preserves session"`) **55/55 passed**; full-page French screenshot (`1440×900`, `red` accent) visually verified clean.
+- Uncommitted local work preserved untouched: `contexts/ClockContext.tsx` and `hooks/useDurableClock.ts`. Checkpoint: `checkpoint-2026-12-21-picker-group-alignment`.
+
 ### Website alignment, overlap and theme/RTL contrast fixes — 2026-12-21
 
 Audited the built website across desktop (`1440×900`), tablet (`900×800`) and mobile (`390×844`) viewports in light/dark themes and EN/FR/AR (including RTL), and fixed the confirmed visual, alignment and contrast defects without changing app behavior or touching the uncommitted durable-clock work:

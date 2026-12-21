@@ -461,6 +461,7 @@ html .website-redesign nav { background: transparent !important; }
 html.light body .web-modal-backdrop, html.dark body .web-modal-backdrop { background: #17242a66 !important; }
 .web-modal-backdrop > [role="dialog"] { min-width: 0; width: 100%; max-width: min(672px, 100%); overflow-x: hidden; overscroll-behavior: contain; }
 .web-modal-backdrop .web-surface { min-width: 0; }
+.website-redesign .exercise-group-selector button { min-width: 0; overflow-wrap: break-word; }
 .web-modal-backdrop .exercise-group-selector [role="group"] {
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible;
 }
@@ -479,7 +480,7 @@ html.light body .web-modal-backdrop, html.dark body .web-modal-backdrop { backgr
 @media (max-width: 420px) {
   .website-redesign .web-navigation button { font-size: clamp(10px, 2.75vw, 11.5px); letter-spacing: -0.015em; }
 }
-@media (max-width: 380px) { .web-modal-backdrop .exercise-group-selector [role="group"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .web-modal-backdrop .exercise-group-selector [role="group"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .website-redesign .web-reorder-item { position: relative; min-width: 0; background: var(--web-paper); border-color: var(--web-line); list-style: none; }
 .website-redesign .web-reorder-item > span { min-width: 0; overflow-wrap: anywhere; }
 .website-redesign .web-surface .web-reorder-item[data-moved="true"] {
