@@ -55,7 +55,7 @@ export function TrackerSetup({
 
       {nextScheduledWorkout && (
         <section
-          className="mb-6 flex flex-col gap-3 rounded-2xl surface-rounded border border-teal-700/30 bg-teal-500/5 surface-accent p-4 sm:flex-row sm:items-center sm:justify-between"
+          className="mb-6 flex flex-col gap-3 rounded-2xl surface-rounded border border-teal-700/30 bg-teal-500/5 surface-soft p-4 sm:flex-row sm:items-center sm:justify-between"
           aria-label={t("tracker_next_planned")}
         >
           <div>

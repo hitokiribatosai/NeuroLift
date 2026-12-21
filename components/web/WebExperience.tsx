@@ -164,10 +164,12 @@ export function WebHome({ setCurrentView }: Pick<Navigation, 'setCurrentView'>) 
     <section className="web-stats" aria-label={c('training_summary')}>
       {[[String(history.length).padStart(2, '0'), c('sessions_logged')], [String(minutes), c('minutes_of_training')], [active ? c('in_progress') : c('ready_when_you_are'), c('your_next_session')]].map(([value, label]) => <div key={label}><p className="web-eyebrow">{label}</p><strong>{value}</strong></div>)}
     </section>
-    {nextWorkout && <section className="web-panel" aria-label={t('tracker_next_planned')}>
-      <p className="web-eyebrow">{t('tracker_next_planned')}</p>
-      <h2>{nextWorkout.template.name}</h2>
-      <p>{nextWorkout.date.toLocaleDateString(language, { weekday: 'long', month: 'short', day: 'numeric' })}</p>
+    {nextWorkout && <section className="web-panel web-next-planned" aria-label={t('tracker_next_planned')}>
+      <div>
+        <p className="web-eyebrow">{t('tracker_next_planned')}</p>
+        <h2>{nextWorkout.template.name}</h2>
+        <p>{nextWorkout.date.toLocaleDateString(language, { weekday: 'long', month: 'short', day: 'numeric' })}</p>
+      </div>
       <button className="web-secondary" onClick={() => setCurrentView('tracker')}>{active ? t('tracker_resume') : c('view_workout_plan')} ↗</button>
     </section>}
     <div className="web-dashboard-grid">

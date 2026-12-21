@@ -37,7 +37,7 @@ export const Privacy = () => {
                         <p className="leading-relaxed mb-4">
                             {t('privacy_collection_intro')}
                         </p>
-                        <ul className="list-disc pl-5 space-y-2 marker:text-teal-500 surface-green">
+                        <ul className="list-disc ps-5 space-y-2 marker:text-teal-500">
                             <li>
                                 <strong className="text-white surface-ink">{t('privacy_collection_personal')}:</strong> {t('privacy_collection_personal_desc')}
                             </li>
@@ -77,7 +77,7 @@ export const Privacy = () => {
                         <p className="leading-relaxed">
                             {t('privacy_rights_intro')}
                         </p>
-                        <ul className="list-disc pl-5 space-y-2 marker:text-teal-500 surface-green mt-4">
+                        <ul className="list-disc ps-5 space-y-2 marker:text-teal-500 mt-4">
                             <li>{t('privacy_rights_access')}</li>
                             <li>{t('privacy_rights_delete')}</li>
                             <li>{t('privacy_rights_correct')}</li>

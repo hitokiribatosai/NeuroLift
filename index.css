@@ -168,14 +168,11 @@ body {
   text-align: right;
 }
 
-/* Force every child element to inherit text in RTL */
+/* Apply safe wrapping and disable forced colors in RTL without overriding theme tokens */
 [dir="rtl"] *,
 [dir="rtl"] *::before,
 [dir="rtl"] *::after {
-  word-break: break-word;
   overflow-wrap: break-word;
-  color: inherit;
-  -webkit-text-fill-color: inherit;
   forced-color-adjust: none;
 }
 
@@ -198,50 +195,6 @@ html.dark body[dir="rtl"] {
   -webkit-text-fill-color: #ffffff !important;
   color-scheme: only dark !important;
   forced-color-adjust: none !important;
-}
-
-html.dark [dir="rtl"] h1,
-html.dark [dir="rtl"] h2,
-html.dark [dir="rtl"] h3,
-html.dark [dir="rtl"] h4,
-html.dark [dir="rtl"] h5,
-html.dark [dir="rtl"] h6 {
-  word-break: break-word;
-  hyphens: none;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-
-html.dark [dir="rtl"] p,
-html.dark [dir="rtl"] span,
-html.dark [dir="rtl"] a,
-html.dark [dir="rtl"] li,
-html.dark [dir="rtl"] div,
-html.dark [dir="rtl"] label,
-html.dark [dir="rtl"] button,
-html.dark [dir="rtl"] input,
-html.dark [dir="rtl"] select,
-html.dark [dir="rtl"] textarea {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-
-html.dark [dir="rtl"] .text-zinc-400,
-html.dark [dir="rtl"] .text-zinc-500,
-html.dark [dir="rtl"] .text-zinc-600,
-html.dark [dir="rtl"] .text-zinc-700,
-html.dark [dir="rtl"] .text-gray-400,
-html.dark [dir="rtl"] .text-gray-500,
-html.dark [dir="rtl"] .text-gray-600,
-html.dark [dir="rtl"] .text-gray-700 {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-
-html.dark [dir="rtl"] .text-zinc-900,
-html.dark [dir="rtl"] .text-gray-900 {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
 }
 
 html.dark [dir="rtl"] #root {

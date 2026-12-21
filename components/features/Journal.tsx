@@ -290,12 +290,11 @@ export const Journal: React.FC = () => {
           )}
         </div>
         {history.map((workout) => (
-          <Card key={workout.id} className="p-8 bg-white dark:bg-zinc-900/60 surface-paper border-zinc-200 surface-border dark:border-zinc-800 surface-border rounded-[2.5rem] surface-rounded shadow-sm surface-flat hover:shadow-md surface-flat transition-all group overflow-hidden relative">
-            <div className="absolute top-1 right-4 flex gap-2 md:opacity-0 md:group-hover:opacity-100 opacity-100 transition-all z-10">
+          <Card key={workout.id} className="p-5 sm:p-8 bg-white dark:bg-zinc-900/60 surface-paper border-zinc-200 surface-border dark:border-zinc-800 surface-border rounded-[2.5rem] surface-rounded shadow-sm surface-flat hover:shadow-md surface-flat transition-all group overflow-hidden relative">
+            <div className="mb-3 flex justify-end gap-2 md:opacity-0 md:group-hover:opacity-100 focus-within:opacity-100 opacity-100 transition-all">
               <button
                 onClick={() => setEditingWorkoutId(editingWorkoutId === workout.id ? null : workout.id)}
-                className="p-2.5 rounded-xl bg-zinc-100 surface-paper dark:bg-zinc-800/80 surface-paper text-zinc-400 surface-muted surface-ink hover:text-teal-500 surface-green transition-colors shadow-sm surface-flat backdrop-blur-sm"
-                style={{ WebkitBackdropFilter: 'blur(8px)' }}
+                className="p-2.5 rounded-xl bg-zinc-100 surface-soft dark:bg-zinc-800/80 text-zinc-400 surface-muted surface-ink hover:text-teal-500 surface-green transition-colors shadow-sm surface-flat"
                 title="Edit workout"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -307,8 +306,7 @@ export const Journal: React.FC = () => {
                   setWorkoutToTemplate(workout);
                   setShowSaveTemplateModal(true);
                 }}
-                className="p-2.5 rounded-xl bg-zinc-100 surface-paper dark:bg-zinc-800/80 surface-paper text-zinc-400 surface-muted surface-ink hover:text-teal-500 surface-green transition-colors shadow-sm surface-flat backdrop-blur-sm"
-                style={{ WebkitBackdropFilter: 'blur(8px)' }}
+                className="p-2.5 rounded-xl bg-zinc-100 surface-soft dark:bg-zinc-800/80 text-zinc-400 surface-muted surface-ink hover:text-teal-500 surface-green transition-colors shadow-sm surface-flat"
                 title="Save as template"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -317,8 +315,7 @@ export const Journal: React.FC = () => {
               </button>
               <button
                 onClick={() => handleDeleteWorkout(workout.id)}
-                className="p-2.5 rounded-xl bg-zinc-100 surface-paper dark:bg-zinc-800/80 surface-paper text-zinc-400 surface-muted surface-ink hover:text-rose-500 transition-colors shadow-sm surface-flat backdrop-blur-sm"
-                style={{ WebkitBackdropFilter: 'blur(8px)' }}
+                className="p-2.5 rounded-xl bg-zinc-100 surface-soft dark:bg-zinc-800/80 text-zinc-400 surface-muted surface-ink hover:text-rose-500 transition-colors shadow-sm surface-flat"
                 title="Delete workout"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -327,26 +324,26 @@ export const Journal: React.FC = () => {
               </button>
             </div>
 
-            <div className="flex justify-between items-start mb-6 pb-4 border-b border-zinc-100 surface-border dark:border-zinc-800 surface-border">
-              <div>
-                <h4 className="text-2xl font-black text-zinc-900 surface-ink dark:text-white uppercase tracking-tighter mb-1 pr-20">
+            <div className="flex justify-between items-start gap-4 mb-6 pb-4 border-b border-zinc-100 surface-border dark:border-zinc-800 surface-border">
+              <div className="min-w-0 flex-1">
+                <h4 className="text-xl sm:text-2xl font-black text-zinc-900 surface-ink dark:text-white uppercase tracking-tighter mb-1 break-words">
                   {workout.name || t('tracker_summary')}
                 </h4>
-                <div className="flex gap-4 items-center">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 items-center">
                   <span className="text-teal-600 surface-green dark:text-teal-400 surface-green font-black text-[10px] uppercase tracking-widest">{new Date(workout.date).toLocaleDateString(language)}</span>
                   {workout.isDemo && (
-                    <span className="px-2 py-0.5 bg-zinc-700 surface-paper text-zinc-300 surface-ink text-[9px] font-black uppercase tracking-widest rounded">
+                    <span className="px-2 py-0.5 bg-zinc-700 surface-soft text-zinc-300 surface-ink text-[9px] font-black uppercase tracking-widest rounded">
                       {t('demo_workout_label')}
                     </span>
                   )}
-                  <span className="text-zinc-200 surface-ink dark:text-zinc-200 surface-ink font-bold text-[10px] uppercase tracking-widest">
+                  <span className="text-zinc-200 surface-muted dark:text-zinc-200 font-bold text-[10px] uppercase tracking-widest">
                     {Math.floor(workout.durationSeconds / 60)}{t('unit_min_short')} {workout.durationSeconds % 60}{t('unit_sec_short')}
                   </span>
                 </div>
               </div>
-              <div className="text-right">
-                <div className="text-[10px] text-zinc-300 surface-ink uppercase tracking-widest mb-1 font-black">{t('journal_total_volume')}</div>
-                <div className="text-2xl font-black font-mono text-zinc-900 surface-ink dark:text-white">{workout.totalVolume} <span className="text-xs font-bold text-teal-600 surface-green uppercase">{t('unit_kg')}</span></div>
+              <div className="shrink-0 text-end">
+                <div className="text-[10px] text-zinc-300 surface-muted uppercase tracking-widest mb-1 font-black">{t('journal_total_volume')}</div>
+                <div className="text-2xl font-black font-mono text-zinc-900 surface-ink dark:text-white whitespace-nowrap">{workout.totalVolume} <span className="text-xs font-bold text-teal-600 surface-green uppercase">{t('unit_kg')}</span></div>
               </div>
             </div>
 
@@ -438,7 +435,7 @@ export const Journal: React.FC = () => {
 
             <SpotlightButton
               onClick={() => handleShareWorkout(workout.exercises)}
-              className="w-full justify-center py-4 text-[10px] font-black uppercase tracking-[0.3em] bg-teal-500/10 surface-accent text-teal-600 surface-green dark:text-teal-400 surface-green border-teal-500/20 shadow-lg surface-flat shadow-teal-500/5 surface-flat"
+              className="w-full justify-center py-4 text-[10px] font-black uppercase tracking-[0.3em] bg-teal-500/10 surface-soft text-teal-600 surface-green dark:text-teal-400 border-teal-500/20 shadow-lg surface-flat shadow-teal-500/5"
             >
               Share This Plan
             </SpotlightButton>
@@ -476,7 +473,7 @@ export const Journal: React.FC = () => {
 
       <div className={`web-journal-layout web-journal-${journalView}`}>
         <div hidden={journalView !== 'measurements'} className="lg:col-span-1 space-y-8">
-          <Card className={`p-8 space-y-6 rounded-[2.5rem] surface-rounded shadow-sm surface-flat transition-all duration-300 ${editingId ? 'bg-teal-500/5 surface-accent border-teal-500 shadow-teal-500/10 surface-flat' : 'bg-white dark:bg-zinc-900/80 surface-paper border-zinc-200 surface-border dark:border-zinc-800 surface-border'}`}>
+          <Card className={`p-8 space-y-6 rounded-[2.5rem] surface-rounded shadow-sm surface-flat transition-all duration-300 ${editingId ? 'bg-teal-500/5 surface-soft border-teal-500 shadow-teal-500/10' : 'bg-white dark:bg-zinc-900/80 surface-paper border-zinc-200 surface-border dark:border-zinc-800 surface-border'}`}>
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-xl font-black text-zinc-900 surface-ink dark:text-white uppercase tracking-tight">
@@ -586,7 +583,7 @@ export const Journal: React.FC = () => {
         <div className="lg:col-span-2 space-y-12">
           {(journalView === 'workouts') && <WorkoutHistory />}
 
-          <div hidden={journalView !== 'measurements'} className="pt-8 border-t border-zinc-100 surface-border dark:border-zinc-800 surface-border">
+          <div hidden={journalView !== 'measurements'}>
             <h3 className="text-xl font-black text-zinc-900 surface-ink dark:text-white uppercase tracking-tight mb-8 flex items-center gap-3">
               <span className="w-2 h-6 bg-teal-500 surface-accent rounded-full"></span>
               {t('journal_body_metrics')}
@@ -602,38 +599,37 @@ export const Journal: React.FC = () => {
                   <div
                     key={entry.id}
                     onClick={() => handleSelectEntry(entry)}
-                    className={`p-8 rounded-[2.5rem] surface-rounded border transition-all duration-500 cursor-pointer group relative shadow-sm surface-flat ${editingId === entry.id
-                      ? 'border-teal-500 bg-teal-500/5 surface-accent shadow-teal-500/10 surface-flat'
+                    className={`p-5 sm:p-8 rounded-[2.5rem] surface-rounded border transition-all duration-500 cursor-pointer group relative shadow-sm surface-flat ${editingId === entry.id
+                      ? 'border-teal-500 bg-teal-500/5 surface-soft shadow-teal-500/10'
                       : 'border-zinc-100 surface-border dark:border-zinc-800 surface-border bg-white dark:bg-zinc-900/30 surface-paper hover:bg-white dark:hover:bg-zinc-900 surface-paper hover:border-zinc-200 surface-border dark:hover:border-zinc-700 surface-border hover:shadow-md surface-flat'
                       }`}
                   >
-                    <button
-                      onClick={(e) => handleDeleteEntry(e, entry.id)}
-                      className="absolute top-1 right-4 p-3 rounded-2xl surface-rounded bg-zinc-50 surface-paper dark:bg-zinc-800/80 surface-paper text-zinc-400 surface-muted surface-ink hover:bg-rose-500 hover:text-white md:opacity-0 group-hover:opacity-100 opacity-100 transition-all z-10 shadow-sm surface-flat border border-zinc-100 surface-border dark:border-zinc-700 surface-border backdrop-blur-sm"
-                      style={{ WebkitBackdropFilter: 'blur(8px)' }}
-                      title="Delete entry"
-                    >
-                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                      </svg>
-                    </button>
-
-                    <button
-                      onClick={(e) => { e.stopPropagation(); handleShareEntry(entry); }}
-                      className="absolute top-1 right-16 p-3 rounded-2xl surface-rounded bg-zinc-50 surface-paper dark:bg-zinc-800/80 surface-paper text-zinc-400 surface-muted surface-ink hover:bg-teal-500 surface-accent hover:text-white md:opacity-0 group-hover:opacity-100 opacity-100 transition-all z-10 shadow-sm surface-flat border border-zinc-100 surface-border dark:border-zinc-700 surface-border backdrop-blur-sm"
-                      style={{ WebkitBackdropFilter: 'blur(8px)' }}
-                      title="Share entry"
-                    >
-                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                      </svg>
-                    </button>
-
-                    <div className="flex justify-between items-center mb-6 border-b border-zinc-50 surface-border dark:border-zinc-800 surface-border pb-4">
-                      <span className="text-teal-600 surface-green dark:text-teal-400 surface-green font-black text-xs uppercase tracking-widest">{entry.date}</span>
-                      {entry.weight && <span className="text-zinc-900 surface-ink dark:text-white font-black text-xl font-mono tracking-tighter">{entry.weight} <span className="text-[10px] text-zinc-200 surface-ink dark:text-zinc-300 surface-ink">KG</span></span>}
+                    <div className="mb-3 flex justify-end gap-2 md:opacity-0 group-hover:opacity-100 focus-within:opacity-100 opacity-100 transition-all">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); handleShareEntry(entry); }}
+                        className="p-2.5 rounded-xl bg-zinc-50 surface-soft dark:bg-zinc-800/80 text-zinc-400 surface-muted surface-ink hover:text-teal-500 surface-green transition-all shadow-sm surface-flat border border-zinc-100 surface-border dark:border-zinc-700"
+                        title="Share entry"
+                      >
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                        </svg>
+                      </button>
+                      <button
+                        onClick={(e) => handleDeleteEntry(e, entry.id)}
+                        className="p-2.5 rounded-xl bg-zinc-50 surface-soft dark:bg-zinc-800/80 text-zinc-400 surface-muted surface-ink hover:bg-rose-500 hover:text-white transition-all shadow-sm surface-flat border border-zinc-100 surface-border dark:border-zinc-700"
+                        title="Delete entry"
+                      >
+                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                      </button>
                     </div>
-                    {<button className="web-secondary" onClick={event => { event.stopPropagation(); handleSelectEntry(entry); }}>{t('journal_edit_entry')}</button>}
+
+                    <div className="flex justify-between items-center gap-4 mb-5 border-b border-zinc-50 surface-border dark:border-zinc-800 surface-border pb-4">
+                      <span className="text-teal-600 surface-green dark:text-teal-400 surface-green font-black text-xs uppercase tracking-widest">{entry.date}</span>
+                      {entry.weight && <span className="text-zinc-900 surface-ink dark:text-white font-black text-xl font-mono tracking-tighter whitespace-nowrap">{entry.weight} <span className="text-[10px] text-zinc-200 surface-muted dark:text-zinc-300">KG</span></span>}
+                    </div>
+                    {<button className="web-secondary mb-4" onClick={event => { event.stopPropagation(); handleSelectEntry(entry); }}>{t('journal_edit_entry')}</button>}
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-xs text-zinc-300 surface-ink dark:text-zinc-200 surface-ink">
                       {entry.chest && <div className="flex flex-col gap-1"><span className="text-[8px] font-black uppercase tracking-widest text-zinc-400 surface-muted surface-ink">{t('journal_chest')}</span> <span className="text-zinc-900 surface-ink dark:text-zinc-200 surface-ink font-bold">{entry.chest} cm</span></div>}
                       {entry.waist && <div className="flex flex-col gap-1"><span className="text-[8px] font-black uppercase tracking-widest text-zinc-400 surface-muted surface-ink">{t('journal_waist')}</span> <span className="text-zinc-900 surface-ink dark:text-zinc-200 surface-ink font-bold">{entry.waist} cm</span></div>}
@@ -648,7 +644,7 @@ export const Journal: React.FC = () => {
                       ))}
                     </div>
                     {editingId === entry.id && (
-                      <div className="mt-6 flex items-center justify-center gap-3 text-[9px] text-teal-600 surface-green dark:text-teal-400 surface-green font-black uppercase tracking-[0.4em] bg-teal-500/5 surface-accent py-2 rounded-xl">
+                      <div className="mt-6 flex items-center justify-center gap-3 text-[9px] text-teal-600 surface-green dark:text-teal-400 font-black uppercase tracking-[0.4em] bg-teal-500/5 surface-soft py-2 rounded-xl">
                         <div className="w-1.5 h-1.5 rounded-full bg-teal-500 surface-accent animate-pulse"></div>
                         {t('journal_currently_editing')}
                       </div>
@@ -764,18 +760,19 @@ const VolumeChart = ({ history, t, selectedMuscle, onMuscleChange, language }: {
   const chartData = data.map(d => getVolumeForPoint(d));
   const maxVolume = Math.max(...chartData, 1);
   const chartHeight = 100;
-  const chartWidth = 300;
-  const padding = 20;
+  const chartWidth = 100;
+  const paddingY = 18;
+  const paddingX = 2;
 
   const points = chartData.map((v, i) => ({
-    x: data.length === 1 ? chartWidth / 2 : (i / (data.length - 1)) * (chartWidth - padding * 2) + padding,
-    y: chartHeight - (v / maxVolume) * (chartHeight - padding * 2) - padding
+    x: data.length === 1 ? chartWidth / 2 : (i / (data.length - 1)) * (chartWidth - paddingX * 2) + paddingX,
+    y: chartHeight - (v / maxVolume) * (chartHeight - paddingY * 2) - paddingY
   }));
 
   const pathData = `M ${points.map(p => `${p.x},${p.y}`).join(' L ')}`;
 
   return (
-    <Card className="p-8 bg-zinc-900/40 surface-paper border-zinc-800 surface-border rounded-[2.5rem] surface-rounded shadow-sm surface-flat mb-12 backdrop-blur-xl" style={{ WebkitBackdropFilter: 'blur(24px)' }}>
+    <Card className="p-6 sm:p-8 bg-zinc-900/40 surface-paper border-zinc-800 surface-border rounded-[2.5rem] surface-rounded shadow-sm surface-flat mb-12 backdrop-blur-xl" style={{ WebkitBackdropFilter: 'blur(24px)' }}>
       <div className="flex flex-col sm:flex-row gap-3 justify-between sm:items-center min-w-0 mb-8">
         <h3 className="text-[10px] font-black text-zinc-300 surface-ink uppercase tracking-[0.3em]">{trackedExercise ? t('journal_load_progression') : t('journal_volume_progression')}</h3>
         <select
@@ -793,43 +790,50 @@ const VolumeChart = ({ history, t, selectedMuscle, onMuscleChange, language }: {
         </select>
       </div>
 
-      <div className="relative w-full overflow-hidden">
-        <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} className="w-full h-32 drop-shadow-[0_0_8px_rgba(20,184,166,0.2)] surface-flat">
-          {[0, 0.5, 1].map(v => (
-            <line
-              key={v}
-              x1="0"
-              y1={padding + v * (chartHeight - padding * 2)}
-              x2={chartWidth}
-              y2={padding + v * (chartHeight - padding * 2)}
-              stroke="#27272a"
-              strokeWidth="0.5"
-              strokeDasharray="4 4"
-            />
-          ))}
-          {points.length > 1 && <path
-            d={pathData}
-            fill="none"
-            stroke="rgb(var(--accent-500))"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="animate-in fade-in duration-1000"
-          />}
+      <div dir="ltr" className="relative w-full">
+        <div className="relative w-full h-32">
+          <svg viewBox={`0 0 ${chartWidth} ${chartHeight}`} preserveAspectRatio="none" className="w-full h-full overflow-visible">
+            {[0, 0.5, 1].map(v => (
+              <line
+                key={v}
+                x1="0"
+                y1={paddingY + v * (chartHeight - paddingY * 2)}
+                x2={chartWidth}
+                y2={paddingY + v * (chartHeight - paddingY * 2)}
+                stroke="var(--web-line, #27272a)"
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+                strokeDasharray="4 4"
+              />
+            ))}
+            {points.length > 1 && <path
+              d={pathData}
+              fill="none"
+              stroke="rgb(var(--accent-500))"
+              strokeWidth="2.5"
+              vectorEffect="non-scaling-stroke"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="animate-in fade-in duration-1000"
+            />}
+          </svg>
           {points.map((p, i) => (
-            <circle
+            <span
               key={i}
-              cx={p.x}
-              cy={p.y}
-              r="3"
-              fill="rgb(var(--accent-500))"
-              className="animate-pulse"
+              data-chart-point
+              aria-hidden="true"
+              className="pointer-events-none absolute w-2.5 h-2.5 rounded-full -translate-x-1/2 -translate-y-1/2"
+              style={{
+                left: `${p.x}%`,
+                top: `${p.y}%`,
+                backgroundColor: 'rgb(var(--accent-500))',
+              }}
             />
           ))}
-        </svg>
-        <div className="flex justify-between mt-6 text-[10px] text-zinc-300 surface-ink font-black uppercase tracking-widest opacity-70">
-          <span>{data[0] && new Date(data[0].date).toLocaleDateString(language)}</span>
-          <span>{data.length > 1 && new Date(data[data.length - 1].date).toLocaleDateString(language)}</span>
+        </div>
+        <div className="flex justify-between mt-4 text-[10px] text-zinc-300 surface-muted font-black uppercase tracking-widest">
+          <span><bdi>{data[0] && new Date(data[0].date).toLocaleDateString(language)}</bdi></span>
+          <span><bdi>{data.length > 1 && new Date(data[data.length - 1].date).toLocaleDateString(language)}</bdi></span>
         </div>
       </div>
     </Card>

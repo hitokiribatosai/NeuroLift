@@ -209,7 +209,7 @@ export function TrackerTemplateEditor({
                           key={`${category}-${exercise}`}
                           type="button"
                           onClick={() => addExerciseToTemplate(exercise)}
-                          className="rounded-lg border border-zinc-800 surface-border bg-zinc-900/30 surface-paper p-3 text-left text-sm font-bold text-white surface-ink hover:border-teal-500/50 hover:bg-teal-500/10 surface-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400"
+                          className="rounded-lg border border-zinc-800 surface-border bg-zinc-900/30 surface-paper p-3 text-left text-sm font-bold text-white surface-ink hover:border-teal-500/50 hover:bg-teal-500/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400"
                         >
                           {getExerciseTranslation(exercise, language)}
                         </button>

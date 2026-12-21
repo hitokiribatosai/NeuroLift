@@ -258,7 +258,7 @@ test('journal chart can track an exercise top-set load over time', async ({ page
   await page.goto('/#journal');
   await page.getByLabel('Volume Progression').selectOption('exercise:Incline Dumbbell Press');
   await expect(page.getByRole('heading', { name: 'Heaviest set · load' })).toBeVisible();
-  await expect(page.locator('svg circle')).toHaveCount(2);
+  await expect(page.locator('[data-chart-point]')).toHaveCount(2);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await expect(page.locator('svg path').first()).toBeVisible();
 });

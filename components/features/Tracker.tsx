@@ -1060,7 +1060,7 @@ export const Tracker: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="bg-teal-500/5 surface-accent border border-teal-500/20 rounded-2xl surface-rounded p-6 text-center">
+                  <div className="bg-teal-500/5 surface-soft border border-teal-500/20 rounded-2xl surface-rounded p-6 text-center">
                     <div className="text-[10px] font-black text-teal-500 surface-green uppercase tracking-[0.2em] mb-1">
                       {t("tracker_total_weight")}
                     </div>

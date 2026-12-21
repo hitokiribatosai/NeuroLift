@@ -66,7 +66,7 @@ export const SpotlightButton: React.FC<SpotlightButtonProps> = ({
           background: `radial-gradient(150px circle at ${position.x}px ${position.y}px, ${effectiveSpotlightColor}, transparent 80%)`,
         }}
       />
-      <span className="relative z-10 flex items-center gap-2">{children}</span>
+      <span className="relative z-10 flex items-center justify-center gap-2">{children}</span>
       {variant === 'primary' && (
         <div
           className="absolute inset-0 -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-xl"

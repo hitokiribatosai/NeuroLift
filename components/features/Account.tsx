@@ -32,7 +32,7 @@ export function Account() {
   finally { setBusy(false); setPassword(''); }
  }
  const flow = link.get('flow');
- const fieldClass = 'w-full rounded-xl border border-zinc-300 surface-border dark:border-zinc-700 surface-border bg-white dark:bg-zinc-900 surface-paper p-3';
+ const fieldClass = 'mt-1.5 w-full rounded-xl border border-zinc-300 surface-border dark:border-zinc-700 surface-border bg-white dark:bg-zinc-900 surface-paper p-3';
  const buttonClass = 'rounded-xl border border-zinc-300 surface-border dark:border-zinc-700 surface-border px-4 py-3 disabled:opacity-50';
  return <section className="mx-auto max-w-xl px-6 py-8 space-y-5">
   <h1 className="text-3xl font-bold">{c.account}</h1>
@@ -79,7 +79,7 @@ export function Account() {
     <button type="button" className={buttonClass} disabled={busy || !email} onClick={() => void run(() => authService.requestLink('verify', email))}>{c.verify}</button>
    </div>
   </form>}
-  <p role="status" className="text-sm whitespace-pre-wrap">{message}</p>
+  <p role="status" className={message ? 'text-sm whitespace-pre-wrap' : 'sr-only'}>{message}</p>
   <button className={buttonClass} onClick={() => void run(async () => {if (!(await DataManager.exportData())) throw new Error('Export failed.');})}>{c.export}</button>
   {!user && scope() !== 'guest' && <button className={buttonClass} onClick={() => changeScope('guest')}>{c.guest}</button>}
   <p className="text-xs text-zinc-500 surface-muted surface-ink">{c.credentials}</p>

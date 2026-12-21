@@ -54,21 +54,23 @@ export const Clock: React.FC = () => {
                         <div className="relative text-center">
                             <div className="text-8xl font-mono font-black text-zinc-900 surface-ink dark:text-white tracking-tighter leading-none flex items-center justify-center">
                                 {mode === 'timer' && countdownRemaining === null ? (
-                                    <div className="flex items-center gap-1 animate-in fade-in zoom-in duration-500">
+                                    <div dir="ltr" className="flex items-center gap-1 animate-in fade-in zoom-in duration-500">
                                         <input
                                             type="number"
+                                            aria-label={t('clock_timer')}
                                             value={countdownMinutes}
                                             onChange={(e) => setCountdownMinutes(e.target.value.slice(-2))}
                                             placeholder="00"
-                                            className="w-[1.2em] bg-transparent text-center outline-none border-b-4 border-teal-500/20 focus:border-teal-500 transition-all"
+                                            className="clock-time-input outline-none transition-all"
                                         />
                                         <span className="text-zinc-300 surface-ink dark:text-zinc-800 surface-ink opacity-50">:</span>
                                         <input
                                             type="number"
+                                            aria-label={t('clock_timer')}
                                             value={countdownSeconds}
                                             onChange={(e) => setCountdownSeconds(e.target.value.slice(-2))}
                                             placeholder="00"
-                                            className="w-[1.2em] bg-transparent text-center outline-none border-b-4 border-teal-500/20 focus:border-teal-500 transition-all"
+                                            className="clock-time-input outline-none transition-all"
                                         />
                                     </div>
                                 ) : (

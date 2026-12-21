@@ -19,7 +19,7 @@ Use existing `--web-*` tokens and explicit roles inside shared surfaces:
 
 | Class | Role |
 | --- | --- |
-| `surface-paper`, `surface-canvas` | Panel and page backgrounds |
+| `surface-paper`, `surface-soft`, `surface-canvas` | Panel, tinted/secondary surface and page backgrounds |
 | `surface-border` | Theme border |
 | `surface-ink`, `surface-muted`, `surface-green` | Main, supporting and accent text |
 | `surface-accent` | Filled accent control |

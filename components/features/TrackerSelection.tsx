@@ -88,7 +88,7 @@ export function TrackerSelection({
             {selectedMuscles.map((m) => (
               <span
                 key={m}
-                className="rounded-lg bg-teal-500/10 surface-accent px-2.5 py-1 text-xs font-bold text-teal-800 surface-green dark:text-teal-200 surface-green"
+                className="rounded-lg bg-teal-500/10 surface-soft px-2.5 py-1 text-xs font-bold text-teal-800 surface-green dark:text-teal-200 surface-green"
               >
                 {getLocalizedMuscleName(m, language)}
               </span>
@@ -99,7 +99,7 @@ export function TrackerSelection({
         {/* Search Input */}
         <div className="order-2 w-full lg:order-none lg:max-w-sm">
           <div className="relative group">
-            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <div className="absolute inset-y-0 start-0 ps-4 flex items-center pointer-events-none">
               <svg
                 className="h-5 w-5 text-zinc-500 surface-muted surface-ink group-focus-within:text-teal-500 surface-green transition-colors"
                 fill="none"
@@ -121,7 +121,7 @@ export function TrackerSelection({
               placeholder={
                 t("planner_search_placeholder") || "Search exercises..."
               }
-              className="block w-full rounded-xl border border-zinc-300 surface-border bg-white py-3 pl-11 pr-4 text-sm text-zinc-950 surface-ink placeholder-zinc-500 transition-all focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/50 dark:border-zinc-700 surface-border dark:bg-zinc-900 surface-paper dark:text-white"
+              className="block w-full rounded-xl border border-zinc-300 surface-border bg-white py-3 ps-11 pe-4 text-sm text-zinc-950 surface-ink placeholder-zinc-500 transition-all focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-500/50 dark:border-zinc-700 surface-border dark:bg-zinc-900 surface-paper dark:text-white"
             />
           </div>
         </div>
@@ -206,7 +206,7 @@ export function TrackerSelection({
           {selectedExercises.length > 0 && (
             <button
               onClick={() => setShowSaveTemplateModal(true)}
-              className="text-xs text-teal-400 surface-green hover:text-teal-300 surface-green uppercase tracking-widest font-black flex items-center gap-2 transition-colors px-3 py-1.5 rounded-xl border border-teal-500/20 hover:border-teal-500/50 bg-teal-500/5 surface-accent"
+              className="text-xs text-teal-400 surface-green hover:text-teal-300 surface-green uppercase tracking-widest font-black flex items-center gap-2 transition-colors px-3 py-1.5 rounded-xl border border-teal-500/20 hover:border-teal-500/50 bg-teal-500/5 surface-soft"
             >
               <svg
                 className="w-4 h-4"

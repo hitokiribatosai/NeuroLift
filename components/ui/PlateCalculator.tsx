@@ -138,7 +138,7 @@ export const PlateCalculator: React.FC<PlateCalculatorProps> = ({
                                         ))}
                                 </p>
                             </div>
-                            <div className="bg-teal-500/5 surface-accent border border-teal-500/20 rounded-2xl surface-rounded p-5 flex flex-col justify-center">
+                            <div className="bg-teal-500/5 surface-soft border border-teal-500/20 rounded-2xl surface-rounded p-5 flex flex-col justify-center">
                                 <p className="text-[10px] font-black text-teal-600/70 surface-green uppercase tracking-widest mb-1">Total Weight</p>
                                 <p className="text-3xl font-black text-white surface-ink tracking-tight">{solution.totalWeight}{unit}</p>
                                 {solution.message && (

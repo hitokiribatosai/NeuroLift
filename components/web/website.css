@@ -3,6 +3,8 @@
 .website-redesign .web-tour h2 { font-size: 1.2rem; font-weight: 750; margin-block: 8px; }
 .website-redesign .web-tour p { font-size: .85rem; line-height: 1.65; max-width: 70ch; }
 .website-redesign .web-tour-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.website-redesign .web-tour-invite .web-text-button,
+.website-redesign .web-tour-actions .web-text-button { width: auto; border-top: 0; padding: 10px 4px; justify-content: center; gap: 8px; }
 .website-redesign .web-tour button { min-height: 44px; white-space: normal; }
 .website-redesign .web-tour-invite { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .website-redesign .web-tour-invite > div { flex: 1 1 260px; }
@@ -74,6 +76,10 @@ body .website-redesign.web-modal-theme [class] { -webkit-text-fill-color: curren
 .website-redesign .web-session-layout { display: grid; grid-template-columns: 240px minmax(0,1fr); gap: 24px; }
 .website-redesign .web-session-exercises { display: flex; flex-direction: column; align-self: start; gap: 8px; }
 .website-redesign .web-session-exercises > button { display: flex; align-items: center; gap: 12px; text-align: start; padding: 12px; border: 1px solid var(--web-line); border-radius: 8px; }
+.website-redesign .web-session-exercises > button > span:first-child { flex-shrink: 0; white-space: nowrap; }
+.website-redesign .web-session-exercises > button > span:last-child { min-width: 0; }
+.website-redesign .web-session-exercises > button.web-secondary,
+.website-redesign .web-session-exercises > button.web-text-button { justify-content: center; text-align: center; background: var(--web-paper); border-top: 1px solid var(--web-line); padding: 12px; }
 .website-redesign .web-session-exercises [aria-current] { background: var(--web-accent); color: #17242a; }
 .website-redesign .web-session-exercises small { display: block; margin-top: 5px; }
 .website-redesign .web-session-exercises strong { font-size: .82rem; }
@@ -99,7 +105,7 @@ body .website-redesign.web-modal-theme [class] { -webkit-text-fill-color: curren
 .website-redesign .web-rest-check { position: absolute; inset-inline-end: 12px; top: 14px; }
 .website-redesign .web-rest-picker > .web-secondary { width: 100%; }
 .website-redesign .web-set-labels, .website-redesign .web-set-row { display: grid; grid-template-columns: 36px minmax(50px,1fr) minmax(50px,1fr) 64px 44px; gap: 12px; align-items: center; text-align: center; }
-.website-redesign .web-set-labels { font-size: .7rem; margin-bottom: 10px; }
+.website-redesign .web-set-labels { font-size: .7rem; margin: 12px 0 10px; }
 .website-redesign .web-set-row { padding-block: 10px; border-top: 1px solid var(--web-line); }
 .workout-breakdown { text-align: start; margin: 0 auto 28px; max-width: 42rem; }
 .workout-breakdown > h3 { font-size: 1.25rem; font-weight: 800; }
@@ -124,6 +130,8 @@ body .website-redesign.web-modal-theme [class] { -webkit-text-fill-color: curren
 .website-redesign .web-remove-exercise { margin-top: 18px; color: var(--web-muted); font-size: .75rem; text-decoration: underline; }
 .website-redesign .web-session-actions { position: sticky; bottom: 12px; z-index: 20; background: var(--web-paper); border: 1px solid var(--web-line); border-radius: 10px; padding: 12px; margin-top: 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .website-redesign .web-session-actions p { font-size: .8rem; margin-bottom: 10px; }
+.website-redesign .web-session-actions [role="group"] { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.website-redesign .web-session-actions [role="group"] > p { flex: 1 0 100%; margin-bottom: 2px; }
 @media (max-width: 900px) { .website-redesign .web-session-layout { grid-template-columns: 1fr; } .website-redesign .web-session-exercises { flex-direction: row; overflow-x: auto; } .website-redesign .web-session-exercises > button { flex: 0 0 180px; } }
 @media (max-width: 560px) { .website-redesign .web-set-editor { padding: 14px; } .website-redesign .web-set-labels, .website-redesign .web-set-row { grid-template-columns: 24px minmax(42px,1fr) minmax(42px,1fr) 44px 32px; gap: 6px; } .website-redesign .web-set-menu { min-width: 0; } }
 .website-redesign {
@@ -203,6 +211,9 @@ html.dark .website-redesign { --web-bg:#111a20; --web-paper:#1a262d; --web-ink:#
 .website-redesign .web-stats > div:last-child strong { font-size: 1.25rem; padding-top: 8px; }
 .website-redesign .web-dashboard-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
 .website-redesign .web-panel { background: var(--web-paper); border: 1px solid var(--web-line); border-radius: 12px; padding: 24px; min-width: 0; }
+.website-redesign .web-next-planned { margin-bottom: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.website-redesign .web-next-planned h2 { font-size: 1.3rem; font-weight: 650; letter-spacing: -.03em; margin: 6px 0 4px; }
+.website-redesign .web-next-planned p:not(.web-eyebrow) { font-size: .85rem; color: var(--web-muted); }
 .website-redesign .web-section-heading { display: flex; gap: 15px; justify-content: space-between; align-items: center; margin-bottom: 25px; }
 .website-redesign .web-section-heading h2 { font-size: 1.3rem; letter-spacing: -.04em; margin-top: 8px; font-weight: 650; }
 .website-redesign .web-icon-button { border: 1px solid var(--web-line); border-radius: 50%; font-size: 1.35rem; }
@@ -229,6 +240,7 @@ html.dark .website-redesign { --web-bg:#111a20; --web-paper:#1a262d; --web-ink:#
    migration; new components should use these roles without competing color utilities. */
 .website-redesign:not(.web-modal-theme) .web-surface > div > div:not(.web-dashboard), .website-redesign:not(.web-modal-theme) .web-surface > div > section { padding: 12px 0 32px; max-width: 1400px; width: 100%; margin-inline: auto; }
 .website-redesign .web-surface .surface-paper, .website-redesign .web-settings-nav .surface-paper { background-color: var(--web-paper) !important; }
+.website-redesign .web-surface .surface-soft, .website-redesign .web-settings-nav .surface-soft { background-color: var(--web-soft) !important; }
 .website-redesign .web-surface .surface-canvas { background-color: var(--web-bg) !important; }
 .website-redesign .web-surface .surface-border, .website-redesign .web-settings-nav .surface-border { border-color: var(--web-line) !important; }
 .website-redesign .web-surface .surface-ink, .website-redesign .web-settings-nav .surface-ink { color: var(--web-ink) !important; }
@@ -242,6 +254,8 @@ html.dark .website-redesign { --web-bg:#111a20; --web-paper:#1a262d; --web-ink:#
 .website-redesign .web-surface .surface-flat, .website-redesign .web-settings-nav .surface-flat { box-shadow: none !important; }
 .website-redesign .web-surface .surface-rounded { border-radius: 12px; }
 .website-redesign .web-surface input:not([type="checkbox"]), .website-redesign .web-surface select, .website-redesign .web-surface textarea { background: var(--web-paper) !important; color: var(--web-ink) !important; border: 1px solid var(--web-line); border-radius: 8px; }
+.website-redesign .web-surface input.clock-time-input { font-size: inherit !important; width: 2.5ch; min-width: 2.2ch; background: transparent !important; border: 0; border-bottom: 4px solid var(--web-line); border-radius: 0; padding: 0 2px; text-align: center; line-height: 1; }
+.website-redesign .web-surface input.clock-time-input:focus { border-bottom-color: var(--web-green); }
 .website-redesign .web-surface input::placeholder, .website-redesign .web-surface textarea::placeholder { color: var(--web-muted) !important; }
 .website-redesign .web-surface .fixed.inset-0 { background: #101c25b8 !important; backdrop-filter: blur(6px); z-index: 100; }
 .website-redesign .web-surface .sticky { top: 20px; }
@@ -347,10 +361,11 @@ html.dark[data-accent="yellow"] .website-redesign { --web-green: #f5df7e; }
 .website-redesign .web-selection-list button, .website-redesign .web-selection-panel li button { min-width: 44px; min-height: 44px; }
 .website-redesign .web-selection-actions { bottom: 16px; }
 .website-redesign .web-surface .web-selection-actions { top: auto; }
+.website-redesign .web-selection-actions .web-text-button { width: auto; border-top: 0; padding: 4px 0; min-height: 36px; text-decoration: underline; }
 .website-redesign .web-session-exercises { position: sticky; top: 16px; align-self: start; }
 .website-redesign .web-set-row input { scroll-margin-block: 100px; }
 @media (min-width: 1200px) {
-  .website-redesign .web-picker-grid { grid-template-columns: 190px minmax(0, 1fr) 240px; align-items: start; }
+  .website-redesign .web-picker-grid { grid-template-columns: 220px minmax(0, 1fr) 240px; align-items: start; }
   .website-redesign .web-selection-panel { display: grid; gap: 16px; position: sticky; top: 20px; max-height: calc(100dvh - 40px); overflow-y: auto; border: 1px solid var(--web-line); border-radius: 12px; padding: 16px; background: var(--web-paper); }
   .website-redesign .web-picker-grid .md\:grid-cols-2 { grid-template-columns: 1fr; }
 }
@@ -363,6 +378,7 @@ html.dark[data-accent="yellow"] .website-redesign { --web-green: #f5df7e; }
   .website-redesign .web-workspace { margin-inline-start: 112px; }
   .website-redesign .web-surface .fixed.bottom-0 { inset-inline-start: 112px; }
   .website-redesign .web-skip { inset-inline-start: 125px; }
+  .website-redesign .web-privacy { text-align: center; padding: 12px 4px; }
 }
 @media (max-width: 800px) {
   .website-redesign { --web-bottom-nav: calc(76px + env(safe-area-inset-bottom, 0px)); }
@@ -459,6 +475,9 @@ html.light body .web-modal-backdrop, html.dark body .web-modal-backdrop { backgr
   .web-sheet-backdrop > [role="dialog"] { max-width: 100%; max-height: calc(100dvh - var(--web-safe-top) - 12px); padding-bottom: var(--web-safe-bottom); }
   .web-sheet-backdrop .web-more-panel { padding: 20px 16px; gap: 20px; }
   .web-sheet-backdrop .web-more-panel > .web-primary { width: 100%; min-width: 0; }
+}
+@media (max-width: 420px) {
+  .website-redesign .web-navigation button { font-size: clamp(10px, 2.75vw, 11.5px); letter-spacing: -0.015em; }
 }
 @media (max-width: 380px) { .web-modal-backdrop .exercise-group-selector [role="group"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .website-redesign .web-reorder-item { position: relative; min-width: 0; background: var(--web-paper); border-color: var(--web-line); list-style: none; }

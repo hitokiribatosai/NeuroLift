@@ -9,13 +9,13 @@ export function ExerciseEvidenceHighlights({
  const { language, t } = useLanguage();
  const headingId = React.useId();
  const entries = getResearchExercisesForGroup(group);
- return <section className="rounded-3xl surface-rounded border border-teal-200 dark:border-teal-900/70 bg-teal-50/60 surface-accent dark:bg-teal-950/20 surface-accent p-5 sm:p-6" aria-labelledby={headingId}>
+ return <section className="rounded-3xl surface-rounded border border-teal-200 dark:border-teal-900/70 surface-border bg-teal-50/60 surface-soft dark:bg-teal-950/20 p-5 sm:p-6" aria-labelledby={headingId}>
   <div className="mb-4">
    <h4 id={headingId} className="text-sm font-black uppercase tracking-wide text-teal-900 surface-green dark:text-teal-200 surface-green">{t('research_picks_title')}</h4>
    <p className="mt-1 text-xs text-zinc-600 surface-muted surface-ink dark:text-zinc-400 surface-ink">{t('research_picks_note')}</p>
   </div>
   {entries.length === 0 ? <p className="rounded-2xl surface-rounded bg-white/70 dark:bg-zinc-900/60 surface-paper p-4 text-sm text-zinc-600 surface-muted surface-ink dark:text-zinc-400 surface-ink">{t('research_empty')}</p> :
-   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+   <div className={entries.length === 1 ? 'grid grid-cols-1 gap-3' : 'grid grid-cols-1 md:grid-cols-2 gap-3'}>
     {entries.map(item => <article key={item.name} className="rounded-2xl surface-rounded border border-zinc-200 surface-border dark:border-zinc-800 surface-border bg-white dark:bg-zinc-900/80 surface-paper p-4">
      <div className="flex flex-wrap items-start justify-between gap-2">
       <h5 className="font-bold text-sm text-zinc-900 surface-ink dark:text-zinc-100 surface-ink">{getExerciseTranslation(item.name, language)}</h5>

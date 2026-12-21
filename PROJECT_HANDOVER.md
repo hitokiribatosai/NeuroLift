@@ -1,6 +1,26 @@
 # NeuroLift project handover
 
-Last reviewed: **2026-10-28**. Read `AGENTS.md` first on recovery.
+Last reviewed: **2026-12-21**. Read `AGENTS.md` first on recovery.
+
+### Website alignment, overlap and theme/RTL contrast fixes — 2026-12-21
+
+Audited the built website across desktop (`1440×900`), tablet (`900×800`) and mobile (`390×844`) viewports in light/dark themes and EN/FR/AR (including RTL), and fixed the confirmed visual, alignment and contrast defects without changing app behavior or touching the uncommitted durable-clock work:
+
+- **Arabic dark mode / RTL (`index.css`):** Removed global `!important` color-forcing rules under `html.dark [dir="rtl"]` and `word-break: break-word` / inherited text-fill overrides under `[dir="rtl"] *` that turned `.web-primary` buttons white-on-white, lime pills white-on-lime, and broke short numbers (`01`, `6420`) mid-number.
+- **Explicit `surface-soft` role (`website.css`, `docs/FRONTEND-ARCHITECTURE.md`):** Added `.surface-soft` (`--web-soft`) and replaced misused `.surface-accent` on translucent containers/badges/buttons in `TrackerSetup`, `TrackerSelection`, `Tracker`, `TrackerTemplateEditor`, `ExerciseEvidenceHighlights`, `PlateCalculator`, and `Journal` so nested buttons/text remain legible in both themes.
+- **Clock timer inputs (`Clock.tsx`, `website.css`):** Added `input.clock-time-input` (matching `.web-surface input:not(...)` specificity), `dir="ltr"` on the `MM:SS` flex group, and accessible labels so the global `16px !important` anti-zoom rule no longer crushes timer inputs.
+- **Home, Tour, Active Session, Selection & Tablet/Mobile polish (`WebExperience.tsx`, `website.css`, `ExerciseGroupSelector.tsx`, `SpotlightButton.tsx`):** Turned Home's Next Planned Workout card into a spaced horizontal `.web-next-planned` flex panel; removed stray hairline dividers on inline Tour/Selection text buttons; prevented `01` wrapping and centered `+ Add Exercises` / `Reorder` in `WebSession`; added spacing above set labels and inside finish-confirmation buttons; widened the desktop muscle selector column to `220px`; centered `Privacy Policy` in the tablet side rail; added responsive font scaling on narrow mobile bottom nav labels (`<=420px`); centered `SpotlightButton` content; aligned `Account` label-input spacing and hid empty status height; switched `Privacy` list padding to logical `ps-5` without all-green body text; switched `TrackerSelection` search padding/icon to logical `start-0 ps-4` / `ps-11 pe-4`.
+- **Journal cards & chart (`Journal.tsx`):** Moved Edit/Save/Delete and Share/Delete card actions into normal-flow flex rows so they never overlap titles, `TOTAL VOLUME`, or body weight on mobile/RTL; aligned the `Body Metrics` right column cleanly; made `VolumeChart` full-width with undistorted HTML `[data-chart-point]` dots and `<bdi>`-wrapped dates so Arabic dates render cleanly alongside the left-to-right plot.
+- **Tests:** Added `tests/browser/website-alignment.spec.ts` (6 regressions) and updated `tests/browser/refinements.spec.ts` line 261 to assert `[data-chart-point]` instead of `svg circle`.
+
+Verification:
+- `npm run check` passed (typecheck, lint, **66/66** unit tests, production build; existing large-chunk advisory).
+- Targeted Chromium (`refinements.spec.ts`, `website-alignment.spec.ts`, `rtl.spec.ts`, `theme-polish.spec.ts`): **32/32 passed**.
+- Mobile WebKit (`--grep-invert "failed finish preserves session"`): **55/55 passed**.
+- Earlier full Chromium run (107 tests) passed 103/107: 1 was the updated `svg circle` chart assertion (now green) and 3 were `completion-safety.spec.ts` failures caused by the **pre-existing uncommitted `hooks/useDurableClock.ts`** removing `neuroLift_workout_active` instead of writing `'false'`.
+- Visual screenshot re-check passed for desktop/tablet/mobile light/dark and EN/FR/AR including updated `Clock` timer inputs and `Journal` Arabic dates.
+- **Preserved untouched (unstaged):** `contexts/ClockContext.tsx` and `hooks/useDurableClock.ts`. Installed native Android/iOS binaries were **not** rebuilt for this website-focused fix.
+- Checkpoint: `checkpoint-2026-12-21-website-alignment-contrast` (verify remote push result via `git ls-remote`).
 
 ### Native build 25/23 and final regression results — 2026-10-28
 
