@@ -2,6 +2,20 @@
 
 Last reviewed: **2026-12-31**. Read `AGENTS.md` first on recovery.
 
+### Native builds 26/24 (3D viewer + removed SVG drawings) — 2026-12-31
+
+Rebuilt both native artifacts from the latest `main` web bundle (TalktoFit interactive 3D viewer, 128 `free-exercise-db` 2D photos, 0 `workout-guide` SVGs) with release web assets and the public HTTPS preview API (`https://neurolift-api-preview.onrender.com/api`):
+
+- **Android 1.3.23 / versionCode 26** (`builds/android/NeuroLift-1.3.23-build26-android-test.apk`, 35,310,294 bytes, debug-signed sideload test APK — not store-signed):
+  SHA-256: `8dfab74e8c77016b59024f89b241742dba2bcdebbd7aaeab5b91409dc4c4ed06`.
+  Verified `android release asset checks passed`, `assets/public/native-build.json` (`"mode": "release"`, HTTPS API), `Exercise3DViewer-CUUQDFpq.js`, `exercises/talktofit/LICENSE.txt`, and `0` `workout-guide` files.
+- **iOS 1.3.23 / build 24** (`builds/ios/NeuroLift-1.3.23-build24-ios-simulator.app`, unsigned Debug simulator build on Xcode 26.5 — not an installable physical-iPhone IPA):
+  App executable SHA-256: `860bd97d1bb399c512f5d4719c80db6d42d748590b1fa1a38c5fc26c8f53ab5b`.
+  Verified `ios release asset checks passed`, `Info.plist` (`1.3.23` / `24`), `public/native-build.json` (`"mode": "release"`, HTTPS API), `Exercise3DViewer-CUUQDFpq.js`, `exercises/talktofit/LICENSE.txt`, and no `workout-guide` folder.
+- Previous `NeuroLift-1.3.22-build25-android-test.apk` and `NeuroLift-1.3.22-build23-ios-simulator.app` were deleted per the latest-build-only retention policy.
+- **Not tested:** Physical Android/iPhone installation and runtime acceptance remain separate. Pre-existing uncommitted `contexts/ClockContext.tsx` and `hooks/useDurableClock.ts` remain untouched and unstaged.
+- Checkpoint: `checkpoint-2026-12-31-native-builds-26-24`.
+
 ### Removed `workout-guide` white-line SVG drawings — 2026-12-31
 
 Deleted all 42 `workout-guide` white-line SVG exercise demos (`public/exercises/workout-guide/`, 84 SVGs plus license/attribution files) per owner feedback that they are poor 2D representations:
@@ -604,8 +618,8 @@ All local builds now live in the git-ignored `builds/` folder of the working che
 
 | Platform | Current build | Path | Notes |
 | --- | --- | --- | --- |
-| Android | 1.3.20 / 23 (debug-signed test APK, HTTPS preview API) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/android/NeuroLift-1.3.20-build23-android-test.apk` | SHA-256 `df0f8a26f6630c090942aea5f6e319f3340b07bc5b39c7a57124be526c8f4c12`. Includes the verified refactor. |
-| iOS | 1.3.20 / 21 (unsigned Debug **simulator** app) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/ios/NeuroLift-1.3.20-build21-ios-simulator.app` | Simulator only; includes the verified refactor. Use Xcode with your own team for devices. |
+| Android | 1.3.23 / 26 (debug-signed test APK, HTTPS preview API) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/android/NeuroLift-1.3.23-build26-android-test.apk` | SHA-256 `8dfab74e8c77016b59024f89b241742dba2bcdebbd7aaeab5b91409dc4c4ed06`. Includes TalktoFit 3D viewer and `workout-guide` SVG removal. |
+| iOS | 1.3.23 / 24 (unsigned Debug **simulator** app) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/ios/NeuroLift-1.3.23-build24-ios-simulator.app` | Executable SHA-256 `860bd97d1bb399c512f5d4719c80db6d42d748590b1fa1a38c5fc26c8f53ab5b`. Simulator only; use Xcode with your own team for devices. |
 
 Cleanup done 2026-10-13: deleted 13 older APKs from the old Codex `outputs/` folder and the Xcode derived-data folders `work/ios-rest-build` and `work/ios-tour-build` (~1.5 GB). APK paths in older sections below are historical and those files no longer exist. Use an Xcode derived-data path under `builds/` (or the default DerivedData) for future iOS builds, then copy only the final `.app` into `builds/ios/`.
 
