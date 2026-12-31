@@ -55,6 +55,111 @@ export const interfaceCopy = {
     "fr": "Démo disponible",
     "ar": "عرض متاح"
   },
+  "demo_3d_available": {
+    "en": "3D demo",
+    "fr": "Démo 3D",
+    "ar": "عرض ثلاثي الأبعاد"
+  },
+  "demo_3d_view": {
+    "en": "3D",
+    "fr": "3D",
+    "ar": "ثلاثي الأبعاد"
+  },
+  "demo_2d_view": {
+    "en": "2D",
+    "fr": "2D",
+    "ar": "ثنائي الأبعاد"
+  },
+  "demo_3d_loading": {
+    "en": "Loading 3D demonstration…",
+    "fr": "Chargement de la démo 3D…",
+    "ar": "جارٍ تحميل العرض ثلاثي الأبعاد…"
+  },
+  "demo_3d_drag_hint": {
+    "en": "Drag to rotate · Scroll to zoom",
+    "fr": "Glisser pour tourner · Zoomer",
+    "ar": "اسحب للتدوير · كبّر باللمس"
+  },
+  "demo_3d_play": {
+    "en": "Play",
+    "fr": "Lire",
+    "ar": "تشغيل"
+  },
+  "demo_3d_pause": {
+    "en": "Pause",
+    "fr": "Pause",
+    "ar": "إيقاف"
+  },
+  "demo_3d_speed": {
+    "en": "Speed",
+    "fr": "Vitesse",
+    "ar": "السرعة"
+  },
+  "demo_3d_male": {
+    "en": "Male",
+    "fr": "Homme",
+    "ar": "ذكر"
+  },
+  "demo_3d_female": {
+    "en": "Female",
+    "fr": "Femme",
+    "ar": "أنثى"
+  },
+  "demo_3d_muscles": {
+    "en": "Target muscles",
+    "fr": "Muscles sollicités",
+    "ar": "العضلات المستهدفة"
+  },
+  "demo_3d_all_muscles": {
+    "en": "All muscles",
+    "fr": "Tous",
+    "ar": "الكل"
+  },
+  "demo_3d_mistakes": {
+    "en": "Common mistakes",
+    "fr": "Erreurs fréquentes",
+    "ar": "أخطاء شائعة"
+  },
+  "demo_3d_showing_mistake": {
+    "en": "Showing mistake",
+    "fr": "Erreur affichée",
+    "ar": "عرض الخطأ"
+  },
+  "demo_3d_show_good_form": {
+    "en": "Show good form",
+    "fr": "Voir la bonne forme",
+    "ar": "عرض الأداء الصحيح"
+  },
+  "demo_3d_good_form": {
+    "en": "Good form",
+    "fr": "Bonne forme",
+    "ar": "الأداء الصحيح"
+  },
+  "demo_3d_reset_view": {
+    "en": "Reset",
+    "fr": "Réinitialiser",
+    "ar": "إعادة الضبط"
+  },
+  "demo_3d_offline_fallback": {
+    "en": "3D demo unavailable — showing bundled 2D reference.",
+    "fr": "Démo 3D indisponible — affichage de la référence 2D locale.",
+    "ar": "العرض ثلاثي الأبعاد غير متاح — عرض المرجع الثنائي المحلي."
+  },
+  "demo_3d_unavailable": {
+    "en": "3D demo could not load. Connect to the internet on first view to load and cache it.",
+    "fr": "Impossible de charger la démo 3D. Une connexion est requise lors du premier affichage.",
+    "ar": "تعذر تحميل العرض ثلاثي الأبعاد. يلزم الاتصال بالإنترنت في أول مشاهدة."
+  },
+  "demo_3d_retry": {
+    "en": "Retry 3D",
+    "fr": "Réessayer 3D",
+    "ar": "إعادة المحاولة"
+  },
+  "demo_3d_caption": {
+    "en": "Interactive 3D animation. Drag to inspect form from any angle.",
+    "fr": "Animation 3D interactive. Faites pivoter pour observer le mouvement.",
+    "ar": "حركة ثلاثية الأبعاد تفاعلية. اسحب لمعاينة الأداء من أي زاوية."
+  },
   "images_not_yet_available": {
     "en": "Images not yet available",
     "fr": "Images non disponibles",

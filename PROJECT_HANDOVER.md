@@ -1,6 +1,22 @@
 # NeuroLift project handover
 
-Last reviewed: **2026-12-21**. Read `AGENTS.md` first on recovery.
+Last reviewed: **2026-12-31**. Read `AGENTS.md` first on recovery.
+
+### Interactive 3D exercise demonstrations (TalktoFit 3D Exercises) — 2026-12-31
+
+Integrated the MIT-licensed TalktoFit 3D Exercise Viewer (`cihataykas/talktofit-3d-exercises` pinned at commit `8fc05f3660be8f147a9da154aa6e653af374ee83`, with `devteamdrew/gym3d` equipment meshes also under MIT) inside `ExerciseDemo.tsx` for both Library details and active workout "View details" modals:
+
+- **Coverage (`utils/exercise3dMedia.json`, `utils/exercise3d.ts`):** Curated **170** anatomically and equipment-accurate 3D matches out of 231 distinct exercises, including **21** exercises that previously had no 2D demo — raising combined coverage (3D ∪ 2D) from **170 → 191 / 231** (`18` remain 2D-only where TalktoFit lacks an accurate variant; `40` remain text fallback). Bundled 2D demos (`public/exercises/`, `utils/exerciseMedia.json`) stay intact for Library card thumbnails and instant offline fallback.
+- **Lazy player & licensing (`utils/exercise3dPlayer/`, `components/ui/Exercise3DViewer.tsx`, `public/exercises/talktofit/`):** Vendored the 4-file Three.js player (`asset.ts`, `index.ts`, `paint.ts`, `skin.ts`, guarded `matchMedia`, `enableDamping = false`) and bundled both `LICENSE.txt` and `gym3d-LICENSE.txt`. `Exercise3DViewer` is loaded with `React.lazy` + `ViewerErrorBoundary` so `three` lives in its own async chunk (`Exercise3DViewer-CM05IeJQ.js`, 589.04 kB / 150.13 kB gzip) and does not affect initial startup. Controls include play/pause, speed (`0.5×`/`1×`), male/female body toggle (persisted in `neuroLift_3d_body`), localized EN/FR/AR muscle focus chips (all 20 unique muscle names translated), common-mistake comparison vs good form, `2D`/`3D` view toggle when a 2D fallback exists, active accent sync, and MIT attribution (plus `Source movement` when names differ).
+- **CDN delivery & offline caching (`scripts/sw-template.js`):** Full upstream `data/` is ~294 MB, so clips/rigs/equipment/skins load on demand from the immutable pinned jsDelivr URL (overridable via `VITE_3D_DATA_URL`). The service worker runtime-caches fetched files from that pinned prefix in a dedicated `neurolift-3d-8fc05f36` cache without inflating the upfront precache or caching `/api/`. Failed/offline first loads cleanly fall back to bundled 2D frames or an honest unavailable notice with `Retry 3D`.
+- **UI & contrast (`ProgramPlanner.tsx`, `utils/interfaceCopy.ts`, `docs/MEDIA.md`):** Updated Library header pill to `191 exercise demos`, added a 3D wireframe thumbnail placeholder for 3D-only cards, added `3D demo` badge, centralized EN/FR/AR copy in `utils/interfaceCopy.ts`, and ensured active lime pills inside portal modals keep `#17242a` dark text in both light and dark modes (`surface-accent` without competing `bg-teal-*`/`text-white` utilities).
+- **Verification:**
+  - `npm run check` passed: typecheck, eslint, **20/20** unit test files (**67/67** tests, including new `tests/unit/media3d.test.ts` and existing `media.test.ts` SHA-256 checks), production build (SW precaches 340 built files).
+  - Playwright Chromium (`exercise-3d.spec.ts`, `exercise-picker.spec.ts`, `refinements.spec.ts`, `pwa.spec.ts`, `website-alignment.spec.ts`): **36/36 passed** — verified lazy chunk loading, `191 exercise demos`, 3D viewer render + interactive controls + light/dark pill contrast (`rgb(23, 36, 42)`), active workout "View details" modal, newly covered 3D-only badge/viewer, and CDN abort fallback to 2D / unavailable notice with zero `pageerror`s.
+  - Playwright mobile WebKit (`iPhone 13`): `refinements.spec.ts` **17/17 passed**, plus standalone mobile-WebKit smoke check on `Incline Dumbbell Press` returned `{ hasCanvas: 1, hasLoading: 0, hasFallback: 0, errors: [] }`.
+  - Visually inspected desktop light/dark and iPhone 13 WebKit 3D viewer screenshots.
+- **Not changed / not rebuilt:** Pre-existing uncommitted `contexts/ClockContext.tsx` and `hooks/useDurableClock.ts` were left untouched and unstaged. Native Android/iOS binaries were **not** rebuilt for this web change; physical-device acceptance remains separate.
+- Checkpoint: `checkpoint-2026-12-31-3d-exercise-viewer`.
 
 ### Exercise picker muscle/area label overflow fix (FR) — 2026-12-21
 

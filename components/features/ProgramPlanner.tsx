@@ -6,6 +6,7 @@ import { useInterfaceState } from '../../hooks/useInterfaceState';
 import { getEnglishExerciseName,getExerciseDatabase,getExerciseTranslation,getLocalizedMuscleName } from '../../utils/exerciseData';
 import { EXERCISE_EVIDENCE } from '../../utils/exerciseEvidence';
 import media from '../../utils/exerciseMedia.json';
+import { getExercise3D, getTotalDemonstratedCount } from '../../utils/exercise3d';
 import { ExerciseDemo } from '../ui/ExerciseDemo';
 import { ExerciseEvidenceHighlights } from '../ui/ExerciseEvidenceHighlights';
 import { ExerciseGroupSelector } from '../ui/ExerciseGroupSelector';
@@ -19,19 +20,22 @@ const categories = ['machines', 'dumbbells', 'barbells', 'cables', 'bodyweight']
 
 function LibraryCard({ name, detail, onOpen }: { name: string; detail?: string; onOpen: () => void }) {
   const { language, t } = useLanguage();
-  const demo = demos[getEnglishExerciseName(name)];
-  const evidence = EXERCISE_EVIDENCE.find(entry => entry.name === getEnglishExerciseName(name));
+  const englishName = getEnglishExerciseName(name);
+  const demo = demos[englishName];
+  const demo3d = getExercise3D(name);
+  const evidence = EXERCISE_EVIDENCE.find(entry => entry.name === englishName);
   const c = useCopy();
   return <button type="button" onClick={onOpen}
     className="group flex min-h-28 w-full items-center gap-4 rounded-2xl surface-rounded border border-zinc-200 surface-border bg-white p-3 text-start transition hover:-translate-y-0.5 hover:border-teal-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400 dark:border-zinc-800 surface-border dark:bg-zinc-900/70 surface-paper">
     <span className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-200 surface-border dark:border-zinc-700 surface-border ${demo?.source === 'workout-guide' ? 'bg-zinc-900 surface-paper' : 'bg-white'}`}>
       {demo ? <img src={demo.images[0]} alt="" loading="lazy" className="h-full w-full object-contain" />
+        : demo3d ? <svg className="h-9 w-9 text-teal-600 dark:text-teal-400 surface-green" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 9l8-4.5M12 12v9m0-9L4 7.5" /></svg>
         : <svg className="h-8 w-8 text-zinc-400 surface-muted surface-ink" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16v12H4zM8 10h.01M4 16l5-4 3 3 2-2 6 4" /></svg>}
     </span>
     <span className="min-w-0 flex-1"><span className="block text-sm font-bold leading-snug text-zinc-950 surface-ink dark:text-white">{getExerciseTranslation(name, language)}</span>
-      {<span className="web-library-badges"><span>{demo ? c('demo_available') : c('images_not_yet_available')}</span>{evidence && <span>{t(evidence.level === 'direct' ? 'research_direct_badge' : 'research_related_badge')}</span>}</span>}
+      {<span className="web-library-badges"><span>{demo3d ? c('demo_3d_available') : demo ? c('demo_available') : c('images_not_yet_available')}</span>{evidence && <span>{t(evidence.level === 'direct' ? 'research_direct_badge' : 'research_related_badge')}</span>}</span>}
       {detail && <span className="mt-1 block text-xs text-zinc-600 surface-muted surface-ink dark:text-zinc-400 surface-ink">{detail}</span>}
-      <span className="mt-2 block text-xs font-bold text-teal-700 surface-green dark:text-teal-300 surface-green">{demo ? t('research_view_demo') : t('library_view_details')} <span aria-hidden="true">→</span></span>
+      <span className="mt-2 block text-xs font-bold text-teal-700 surface-green dark:text-teal-300 surface-green">{(demo || demo3d) ? t('research_view_demo') : t('library_view_details')} <span aria-hidden="true">→</span></span>
     </span>
   </button>;
 }
@@ -79,7 +83,7 @@ export const ProgramPlanner: React.FC<{ initialMuscle?: string }> = ({ initialMu
       <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-teal-700 surface-green dark:text-teal-300 surface-green">NeuroLift / {t('nav_planner')}</p>
         <h2 className="mt-1 text-3xl font-black tracking-tight text-zinc-950 surface-ink dark:text-white sm:text-4xl">{t('planner_title')}</h2>
         <p className="mt-2 text-sm text-zinc-600 surface-muted surface-ink dark:text-zinc-400 surface-ink">{t('planner_desc')}</p></div>
-      <p className="rounded-full border border-zinc-200 surface-border bg-zinc-50 surface-paper px-3 py-1.5 text-xs font-bold text-zinc-700 surface-ink dark:border-zinc-800 surface-border dark:bg-zinc-900 surface-paper dark:text-zinc-300 surface-ink">{Object.keys(demos).length} {t('library_demonstrations')}</p>
+      <p className="rounded-full border border-zinc-200 surface-border bg-zinc-50 surface-paper px-3 py-1.5 text-xs font-bold text-zinc-700 surface-ink dark:border-zinc-800 surface-border dark:bg-zinc-900 surface-paper dark:text-zinc-300 surface-ink">{getTotalDemonstratedCount()} {t('library_demonstrations')}</p>
     </div>
 
     <div className={`${'web-library-toolbar '}mb-6 flex flex-col gap-3 rounded-2xl surface-rounded border border-zinc-200 surface-border bg-zinc-50 surface-paper p-3 sm:flex-row sm:items-center dark:border-zinc-800 surface-border dark:bg-zinc-900/50 surface-paper`}>
