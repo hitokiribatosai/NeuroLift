@@ -14,7 +14,7 @@ const labels = {
 };
 
 type Media2DEntry = {
-  source: 'free-exercise-db' | 'workout-guide';
+  source: 'free-exercise-db';
   sourceId: string;
   sourceName: string;
   images: string[];
@@ -144,7 +144,7 @@ export function ExerciseDemo({ name }: { name: string }) {
           </button>
         </div>
       )}
-      <div className={`flex gap-2 rounded-xl overflow-hidden ${entry2d.source === 'workout-guide' ? 'bg-zinc-900 surface-paper' : 'bg-white'}`}>
+      <div className="flex gap-2 rounded-xl overflow-hidden bg-white">
         {entry2d.images.map((src, i) => (
           <img
             key={src}
@@ -173,15 +173,7 @@ export function ExerciseDemo({ name }: { name: string }) {
       <figcaption className="text-xs text-zinc-500 surface-muted surface-ink">
         {text[3]}{' '}
         {entry2d.sourceName !== englishName && <span>{text[5]}: {entry2d.sourceName}. </span>}
-        {entry2d.source === 'workout-guide' ? (
-          <>
-            <a className="underline" href={'https://github.com/bryllim/workout-guide/blob/' + entry2d.revision + '/packages/workout-guide/assets/' + entry2d.sourceId + '/frame-1.svg'} target="_blank" rel="noreferrer">{text[4]}: Workout Guide</a>
-            {' · '}
-            <a className="underline" href={'https://github.com/bryllim/workout-guide/blob/' + entry2d.revision + '/ATTRIBUTION.md'} target="_blank" rel="noreferrer">Bryl Lim; Everkinetic where credited (CC BY-SA 4.0)</a>
-          </>
-        ) : (
-          <a className="underline" href={'https://github.com/yuhonas/free-exercise-db/blob/' + entry2d.revision + '/exercises/' + entry2d.sourceId + '.json'} target="_blank" rel="noreferrer">{text[4]}: free-exercise-db (Unlicense)</a>
-        )}
+        <a className="underline" href={'https://github.com/yuhonas/free-exercise-db/blob/' + entry2d.revision + '/exercises/' + entry2d.sourceId + '.json'} target="_blank" rel="noreferrer">{text[4]}: free-exercise-db (Unlicense)</a>
       </figcaption>
     </figure>
   );

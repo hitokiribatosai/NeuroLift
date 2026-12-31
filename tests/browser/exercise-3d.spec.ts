@@ -36,7 +36,7 @@ test('library renders interactive 3D viewer, toggles 2D/3D, and works in active 
 
   // Open Library and verify combined demo count badge.
   await page.goto('/#planner');
-  await expect(page.getByText('191 exercise demos')).toBeVisible();
+  await expect(page.getByText('188 exercise demos')).toBeVisible();
 
   // Open Incline Dumbbell Press modal.
   await page.getByRole('button', { name: /Incline Dumbbell Press/ }).first().click();
@@ -115,6 +115,24 @@ test('newly covered 3D-only exercise shows 3D demo badge and opens 3D viewer', a
   const dialog = page.getByRole('dialog');
   await expect(dialog.locator('canvas')).toBeVisible();
   await expect(dialog.getByText('Loading 3D demonstration…')).toBeHidden({ timeout: 25000 });
+  await expect(dialog.getByRole('button', { name: '2D', exact: true })).toHaveCount(0);
+});
+
+test('removed workout-guide exercise (Pike Push-ups) opens directly in 3D without 2D drawing toggle', async ({ page }) => {
+  await page.addInitScript(
+    (data) => localStorage.setItem('neuroLift_workspace_guest', JSON.stringify({ version: 0, dirty: false, data })),
+    onboarded
+  );
+  await page.goto('/#planner');
+  await page.getByRole('searchbox', { name: /Search/i }).fill('Pike Push-ups');
+  const card = page.getByRole('button').filter({ hasText: 'Pike Push-ups' }).first();
+  await expect(card).toContainText('3D demo');
+  await expect(card.locator('img')).toHaveCount(0);
+  await card.click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.locator('canvas')).toBeVisible();
+  await expect(dialog.getByText('Loading 3D demonstration…')).toBeHidden({ timeout: 25000 });
+  await expect(dialog.getByRole('button', { name: '2D', exact: true })).toHaveCount(0);
 });
 
 test('CDN failure cleanly falls back to bundled 2D demo or unavailable notice without crashing', async ({ browser }) => {

@@ -13,8 +13,8 @@ test('every curated 3D demonstration matches a valid catalog exercise and upstre
 
   const entries = Object.entries(media3d);
   expect(entries).toHaveLength(170);
-  expect(getTotalDemonstratedCount()).toBe(191);
-  expect(new Set([...Object.keys(media2d), ...Object.keys(media3d)]).size).toBe(191);
+  expect(getTotalDemonstratedCount()).toBe(188);
+  expect(new Set([...Object.keys(media2d), ...Object.keys(media3d)]).size).toBe(188);
 
   const muscles = new Set<string>();
   for (const [name, demo] of entries) {

@@ -27,7 +27,7 @@ function LibraryCard({ name, detail, onOpen }: { name: string; detail?: string; 
   const c = useCopy();
   return <button type="button" onClick={onOpen}
     className="group flex min-h-28 w-full items-center gap-4 rounded-2xl surface-rounded border border-zinc-200 surface-border bg-white p-3 text-start transition hover:-translate-y-0.5 hover:border-teal-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal-400 dark:border-zinc-800 surface-border dark:bg-zinc-900/70 surface-paper">
-    <span className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-200 surface-border dark:border-zinc-700 surface-border ${demo?.source === 'workout-guide' ? 'bg-zinc-900 surface-paper' : 'bg-white'}`}>
+    <span className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-zinc-200 surface-border dark:border-zinc-700 surface-border bg-white">
       {demo ? <img src={demo.images[0]} alt="" loading="lazy" className="h-full w-full object-contain" />
         : demo3d ? <svg className="h-9 w-9 text-teal-600 dark:text-teal-400 surface-green" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 9l8-4.5M12 12v9m0-9L4 7.5" /></svg>
         : <svg className="h-8 w-8 text-zinc-400 surface-muted surface-ink" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16v12H4zM8 10h.01M4 16l5-4 3 3 2-2 6 4" /></svg>}

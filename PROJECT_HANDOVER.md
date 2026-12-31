@@ -2,6 +2,16 @@
 
 Last reviewed: **2026-12-31**. Read `AGENTS.md` first on recovery.
 
+### Removed `workout-guide` white-line SVG drawings — 2026-12-31
+
+Deleted all 42 `workout-guide` white-line SVG exercise demos (`public/exercises/workout-guide/`, 84 SVGs plus license/attribution files) per owner feedback that they are poor 2D representations:
+
+- **Coverage (`utils/exerciseMedia.json`, `docs/MEDIA.md`):** Retained all **128** `free-exercise-db` photo demos and all **170** TalktoFit 3D demos. **39** of the 42 removed drawings already have interactive 3D demos (including `Pike Push-ups`); **3** (`Donkey Kicks`, `Shoulder Taps`, `Walking`) now show a clean text fallback. Total combined coverage is **188 / 231** unique exercises (`170` 3D, `18` photo-only, `43` text fallback).
+- **Cleanup (`scripts/import-exercise-media.mjs`, `components/ui/ExerciseDemo.tsx`, `components/features/ProgramPlanner.tsx`, `components/web/website.css`):** Removed `workout-guide` importer code, source unions/dark-background branches, and the two SVG-only `website.css` rules.
+- **Verification:** `npm run check` passed (typecheck, lint, **20/20** unit files / **67/67** tests including updated `media.test.ts` and `media3d.test.ts`, production build — SW precache reduced from **340 → 256** files, main JS chunk from **649.00 → 631.78 kB**). Playwright Chromium (`exercise-3d`, `exercise-picker`, `refinements`, `pwa`, `website-alignment`) **37/37 passed**, including `188 exercise demos` and `Pike Push-ups` opening straight into 3D with no `2D` drawing toggle.
+- **Not changed:** Pre-existing uncommitted `contexts/ClockContext.tsx` and `hooks/useDurableClock.ts` remain untouched and unstaged. Native Android/iOS binaries were not rebuilt.
+- Checkpoint: `checkpoint-2026-12-31-remove-workout-guide-drawings`.
+
 ### Interactive 3D exercise demonstrations (TalktoFit 3D Exercises) — 2026-12-31
 
 Integrated the MIT-licensed TalktoFit 3D Exercise Viewer (`cihataykas/talktofit-3d-exercises` pinned at commit `8fc05f3660be8f147a9da154aa6e653af374ee83`, with `devteamdrew/gym3d` equipment meshes also under MIT) inside `ExerciseDemo.tsx` for both Library details and active workout "View details" modals:
