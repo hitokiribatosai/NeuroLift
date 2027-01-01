@@ -1,21 +1,39 @@
-# Exercise media
+# Exercise media & catalog
 
-Sources:
+Source:
 - https://github.com/cihataykas/talktofit-3d-exercises at `8fc05f3660be8f147a9da154aa6e653af374ee83` (MIT License; gym machine meshes from https://github.com/devteamdrew/gym3d under MIT License)
-- https://github.com/yuhonas/free-exercise-db at `f00c92c7dcf1216a928a52c3706c7ce8e2f71ed5` (Unlicense)
 
 ## Licenses and attribution
 
 - TalktoFit 3D Exercises license: `public/exercises/talktofit/LICENSE.txt` (MIT)
 - gym3d equipment meshes license: `public/exercises/talktofit/gym3d-LICENSE.txt` (MIT)
-- Free Exercise DB license: `public/exercises/LICENSE.txt` (Unlicense)
 
-The app credits each demonstration beside its viewer or images, and names the
-upstream source movement when it differs from NeuroLift's catalog title. Do not
-substitute a similar-looking exercise with a materially different grip,
-equipment or movement path.
+The app credits TalktoFit 3D Exercises and gym3d beside every 3D demonstration.
 
-## 3D interactive demonstrations (TalktoFit)
+## Unified 684-exercise catalog
+
+As of 2027-01-01, all previous bundled 2D photos (`free-exercise-db`) and
+white-line SVG drawings (`workout-guide`) have been removed and replaced with
+the complete **684-exercise** catalog from TalktoFit 3D Exercises:
+
+- **Single source of truth:** `utils/exerciseCatalog.json` holds all 684
+  exercises with `id`, localized `en`/`fr`/`ar` names, `group`, `subGroup`
+  (natural anatomy order, e.g. `Upper Chest → Middle Chest → Lower Chest`),
+  `equipment` (`machines`, `dumbbells`, `barbells`, `cables`, `bodyweight`),
+  weighted `muscles` (all 22 unique muscle labels localized in EN/FR/AR), and
+  `mistakes`.
+- **Legacy compatibility:** `utils/legacyExerciseAliases.json` preserves mapping
+  from historical saved workout/template names (e.g. `Incline Dumbbell Press`,
+  `Back Squat`, `Pull-ups`) so older user logs still resolve muscle groups and
+  open the matching 3D demonstration without altering saved names.
+- **Science-backed organization (`utils/exerciseEvidence.ts`):** **18**
+  exercises are linked to peer-reviewed PubMed training/biomechanics studies
+  across Chest, Back, Shoulders, Legs, and Arms (15 direct studies, 3 related
+  movements). Both the Exercise Library (`ProgramPlanner.tsx`) and catalog
+  ordering sort direct-study exercises first, then related-movement exercises,
+  then alphabetical.
+
+## 3D interactive demonstrations
 
 The WebGL player (`utils/exercise3dPlayer/`) is vendored from TalktoFit 3D
 Exercises at commit `8fc05f3660be8f147a9da154aa6e653af374ee83` and lazy-loaded
@@ -28,40 +46,12 @@ pinned jsDelivr CDN URL (overridable via `VITE_3D_DATA_URL`) instead of being
 bundled into Git or the APK. The service worker runtime-caches fetched files
 from that pinned CDN prefix in a dedicated `neurolift-3d-8fc05f36` cache so
 viewed 3D demonstrations work offline on repeat opens without inflating the
-upfront precache or caching API responses.
+upfront precache (currently 29 built files for web).
 
-Library cards keep lightweight static 2D photo thumbnails (`public/exercises/`)
-or a clean 3D wireframe placeholder to avoid exhausting browser WebGL contexts.
-Inside the exercise details modal (both Library and active workout), matched
-exercises open in the interactive 3D viewer with play/pause, speed (`0.5×`/`1×`),
-male/female body switch, muscle highlighting, common mistake comparison, and a
-`2D` toggle when a bundled photo fallback exists. If WebGL or the network fails
-(for example, offline before first view), the viewer automatically falls back to
-the bundled 2D photo demo or displays an honest unavailable notice with a retry
-button.
-
-## 2D bundled photo demonstrations
-
-Run `node scripts/import-exercise-media.mjs` to reproduce the 2D photo import.
-Only exact names and explicit aliases are used. The manifest
-(`utils/exerciseMedia.json`) records source names, pinned revisions, local paths
-and SHA-256 checksums. Two stills cannot show every part of a movement; playback
-is opt-in and can be paused.
-
-The previous `workout-guide` white-line SVG drawings (42 exercises) were removed
-on 2026-12-31 because they were not clear 2D representations; 39 of those 42
-exercises are covered by the interactive 3D viewer.
-
-## Coverage
-
-The catalog currently contains 240 entries (231 distinct exercise names):
-- **170** distinct exercises have curated interactive **3D** demonstrations (`utils/exercise3dMedia.json`)
-- **128** distinct exercises have bundled **2D** two-frame photo references (`utils/exerciseMedia.json`, `free-exercise-db`)
-- **188** distinct exercises total have a demonstration (3D ∪ 2D)
-- **18** exercises remain 2D photo-only where TalktoFit lacks an accurate movement/equipment match
-- **43** exercises currently have neither and show an honest text fallback
-
-Research highlights are a separate, manually curated subset of bundled demos
-and distinguish direct exercise trials from related movement evidence. A study
-link is not a claim that an exercise is universally best or guaranteed to
-produce a particular result.
+Library cards and Home preview shortcuts use lightweight 3D wireframe tiles
+instead of WebGL canvases to avoid exhausting browser WebGL contexts. Inside the
+exercise details modal (both Library and active workout), every exercise opens
+in the interactive 3D viewer with play/pause, speed (`0.5×`/`1×`), male/female
+body switch, muscle highlighting, and common-mistake comparison. If WebGL or
+the network fails (for example, offline before first view), the viewer displays
+an honest unavailable notice with a `Retry 3D` button.

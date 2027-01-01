@@ -266,8 +266,8 @@ test('journal chart can track an exercise top-set load over time', async ({ page
 test('library explains research and demo dialog supports keyboard dismissal', async ({ page }) => {
   await page.addInitScript(data => localStorage.setItem('neuroLift_workspace_guest', JSON.stringify({ version: 0, dirty: false, data })), base);
   await page.goto('/#planner');
-  await expect(page.getByText('Images not yet available').first()).toBeVisible();
-  await page.getByRole('button', { name: /Incline Dumbbell Press/ }).click();
+  await expect(page.getByText('3D demo').first()).toBeVisible();
+  await page.getByRole('button', { name: /Dumbbell Incline Bench Press/ }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Tab');
   expect(await page.getByRole('dialog').evaluate(el => el.contains(document.activeElement))).toBe(true);
@@ -276,7 +276,7 @@ test('library explains research and demo dialog supports keyboard dismissal', as
   await page.getByRole('button', { name: 'Research-supported', exact: true }).click();
   await page.getByText('How to read the research labels', { exact: true }).click();
   await expect(page.getByText('Research-supported does not mean proven best for everyone.')).toBeVisible();
-  await expect(page.getByRole('link', { name: /Low-load bench press/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /Low-load bench press/ }).first()).toBeVisible();
 });
 
 test('Arabic active session fits with enlarged text and announces offline state', async ({ page, context }) => {

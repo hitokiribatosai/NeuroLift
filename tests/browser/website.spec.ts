@@ -63,7 +63,7 @@ test('dashboard shortcuts open the corresponding muscle group', async ({ page })
   await page.getByRole('button', { name: 'Pull', exact: true }).click();
   await expect(page).toHaveURL(/#planner\?muscle=Back$/);
   await expect(page.getByRole('heading', { name: 'Back', exact: true })).toBeVisible();
-  await expect(page.getByText('Pull-ups', { exact: true }).first()).toBeVisible();
+  await expect(page.getByText('Pull Ups', { exact: true }).first()).toBeVisible();
 });
 
 test('Android uses the focused session editor and measurement sections', async ({ page }) => {
@@ -71,8 +71,8 @@ test('Android uses the focused session editor and measurement sections', async (
   await page.addInitScript(seed => {
     Object.assign(window, { androidBridge: {} });
     localStorage.setItem('neuroLift_workspace_guest', JSON.stringify({ version: 0, dirty: false, data: {
-      ...seed, neuroLift_tracker_phase: 'active', neuroLift_tracker_selected_exercises: '["Pull-ups"]',
-      neuroLift_tracker_active_exercises: JSON.stringify([{ name: 'Pull-ups', sets: [{ id: 'one', weight: 0, reps: 8, completed: false }] }]),
+      ...seed, neuroLift_tracker_phase: 'active', neuroLift_tracker_selected_exercises: '["Pull Ups"]',
+      neuroLift_tracker_active_exercises: JSON.stringify([{ name: 'Pull Ups', sets: [{ id: 'one', weight: 0, reps: 8, completed: false }] }]),
     } }));
   }, data);
   await page.goto('/#tracker');

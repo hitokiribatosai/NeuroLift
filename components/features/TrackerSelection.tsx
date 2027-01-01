@@ -6,6 +6,7 @@ import {
   getExerciseTranslation,
   getLocalizedMuscleName,
 } from "../../utils/exerciseData";
+import { getExerciseEvidence } from "../../utils/exerciseEvidence";
 import { TrackerPhase } from "../../utils/sessionDraft";
 import { ExerciseGroupSelector } from "../ui/ExerciseGroupSelector";
 import { Modal } from "../ui/Modal";
@@ -409,12 +410,22 @@ export function TrackerSelection({
                           <span className="block text-sm font-black tracking-wide uppercase pr-10 rtl:pr-0 rtl:pl-10">
                             {getExerciseTranslation(name, language)}
                           </span>
-                          <span className="text-[10px] text-zinc-500 surface-muted surface-ink font-bold uppercase tracking-widest">
-                            {getLocalizedMuscleName(muscle, language)} ·{" "}
-                            {categoryMeta[category]?.icon}{" "}
-                            {categoryMeta[category]
-                              ? t(categoryMeta[category].key)
-                              : ""}
+                          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[10px] text-zinc-500 surface-muted surface-ink font-bold uppercase tracking-widest">
+                            <span>
+                              {getLocalizedMuscleName(muscle, language)} ·{" "}
+                              {categoryMeta[category]?.icon}{" "}
+                              {categoryMeta[category]
+                                ? t(categoryMeta[category].key)
+                                : ""}
+                            </span>
+                            {(() => {
+                              const ev = getExerciseEvidence(name);
+                              return ev ? (
+                                <span className="rounded-full bg-teal-500/15 surface-soft px-2 py-0.5 text-[9px] font-bold text-teal-800 dark:text-teal-200 surface-green normal-case tracking-normal">
+                                  {t(ev.level === "direct" ? "research_direct_badge" : "research_related_badge")}
+                                </span>
+                              ) : null;
+                            })()}
                           </span>
                         </div>
                       </label>
@@ -533,6 +544,14 @@ export function TrackerSelection({
                           <span className="block text-sm font-black tracking-wide uppercase">
                             {getExerciseTranslation(ex, language)}
                           </span>
+                          {(() => {
+                            const ev = getExerciseEvidence(ex);
+                            return ev ? (
+                              <span className="mt-1 inline-block rounded-full bg-teal-500/15 surface-soft px-2 py-0.5 text-[10px] font-bold text-teal-800 dark:text-teal-200 surface-green">
+                                {t(ev.level === "direct" ? "research_direct_badge" : "research_related_badge")}
+                              </span>
+                            ) : null;
+                          })()}
                         </div>
                       </label>
 

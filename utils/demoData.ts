@@ -20,7 +20,7 @@ export const generateDemoWorkouts = (): CompletedWorkout[] => {
     isDemo: true,
     exercises: [
       {
-        name: "Bench Press",
+        name: "Barbell Bench Press",
         sets: [
           { id: generateId(), weight: 80, reps: 8, completed: true },
           { id: generateId(), weight: 80, reps: 8, completed: true },
@@ -29,7 +29,7 @@ export const generateDemoWorkouts = (): CompletedWorkout[] => {
         ]
       },
       {
-        name: "Overhead Press",
+        name: "Barbell Overhead Press",
         sets: [
           { id: generateId(), weight: 60, reps: 8, completed: true },
           { id: generateId(), weight: 60, reps: 8, completed: true },
@@ -37,7 +37,7 @@ export const generateDemoWorkouts = (): CompletedWorkout[] => {
         ]
       },
       {
-        name: "Tricep Dips",
+        name: "Parallel Bar Dips",
         sets: [
           { id: generateId(), weight: 0, reps: 12, completed: true },
           { id: generateId(), weight: 0, reps: 12, completed: true },
@@ -60,7 +60,7 @@ export const generateDemoWorkouts = (): CompletedWorkout[] => {
     isDemo: true,
     exercises: [
       {
-        name: "Deadlift",
+        name: "Barbell Deadlift",
         sets: [
           { id: generateId(), weight: 120, reps: 5, completed: true },
           { id: generateId(), weight: 120, reps: 5, completed: true },
@@ -68,7 +68,7 @@ export const generateDemoWorkouts = (): CompletedWorkout[] => {
         ]
       },
       {
-        name: "Pull-ups",
+        name: "Pull Ups",
         sets: [
           { id: generateId(), weight: 0, reps: 8, completed: true },
           { id: generateId(), weight: 0, reps: 8, completed: true },
@@ -76,7 +76,7 @@ export const generateDemoWorkouts = (): CompletedWorkout[] => {
         ]
       },
       {
-        name: "Barbell Curls",
+        name: "Barbell Curl",
         sets: [
           { id: generateId(), weight: 35, reps: 10, completed: true },
           { id: generateId(), weight: 35, reps: 10, completed: true },
@@ -99,7 +99,7 @@ export const generateDemoWorkouts = (): CompletedWorkout[] => {
     isDemo: true,
     exercises: [
       {
-        name: "Squats",
+        name: "Barbell Squat",
         sets: [
           { id: generateId(), weight: 100, reps: 8, completed: true },
           { id: generateId(), weight: 100, reps: 8, completed: true },
@@ -107,7 +107,7 @@ export const generateDemoWorkouts = (): CompletedWorkout[] => {
         ]
       },
       {
-        name: "Romanian Deadlift",
+        name: "Barbell Romanian Deadlift",
         sets: [
           { id: generateId(), weight: 80, reps: 10, completed: true },
           { id: generateId(), weight: 80, reps: 10, completed: true },
@@ -115,7 +115,7 @@ export const generateDemoWorkouts = (): CompletedWorkout[] => {
         ]
       },
       {
-        name: "Leg Press",
+        name: "Machine Leg Press",
         sets: [
           { id: generateId(), weight: 150, reps: 12, completed: true },
           { id: generateId(), weight: 150, reps: 12, completed: true },
@@ -157,12 +157,12 @@ export const generateDemoTemplates = (): WorkoutTemplate[] => {
       createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(), // 7 days ago
       isDemo: true,
       exercises: [
-        { name: "Bench Press", targetSets: 4, targetReps: "8-10" },
-        { name: "Incline Dumbbell Press", targetSets: 3, targetReps: "10-12" },
-        { name: "Overhead Press", targetSets: 3, targetReps: "8-10" },
-        { name: "Lateral Raises", targetSets: 3, targetReps: "12-15" },
-        { name: "Tricep Dips", targetSets: 3, targetReps: "10-12" },
-        { name: "Tricep Pushdowns", targetSets: 3, targetReps: "12-15" }
+        { name: "Barbell Bench Press", targetSets: 4, targetReps: "8-10" },
+        { name: "Dumbbell Incline Bench Press", targetSets: 3, targetReps: "10-12" },
+        { name: "Barbell Overhead Press", targetSets: 3, targetReps: "8-10" },
+        { name: "Dumbbell Lateral Raise", targetSets: 3, targetReps: "12-15" },
+        { name: "Parallel Bar Dips", targetSets: 3, targetReps: "10-12" },
+        { name: "Cable Bar Pushdown", targetSets: 3, targetReps: "12-15" }
       ]
     },
     {
@@ -171,12 +171,12 @@ export const generateDemoTemplates = (): WorkoutTemplate[] => {
       createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(), // 5 days ago
       isDemo: true,
       exercises: [
-        { name: "Deadlift", targetSets: 4, targetReps: "5-6" },
-        { name: "Pull-ups", targetSets: 3, targetReps: "8-10" },
-        { name: "Bent-over Rows", targetSets: 3, targetReps: "8-10" },
-        { name: "Face Pulls", targetSets: 3, targetReps: "12-15" },
-        { name: "Barbell Curls", targetSets: 3, targetReps: "10-12" },
-        { name: "Hammer Curls", targetSets: 3, targetReps: "10-12" }
+        { name: "Barbell Deadlift", targetSets: 4, targetReps: "5-6" },
+        { name: "Pull Ups", targetSets: 3, targetReps: "8-10" },
+        { name: "Barbell Bent Over Row", targetSets: 3, targetReps: "8-10" },
+        { name: "Cable Rope Face Pulls", targetSets: 3, targetReps: "12-15" },
+        { name: "Barbell Curl", targetSets: 3, targetReps: "10-12" },
+        { name: "Dumbbell Hammer Curl", targetSets: 3, targetReps: "10-12" }
       ]
     },
     {
@@ -185,12 +185,12 @@ export const generateDemoTemplates = (): WorkoutTemplate[] => {
       createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(), // 3 days ago
       isDemo: true,
       exercises: [
-        { name: "Squats", targetSets: 4, targetReps: "8-10" },
-        { name: "Leg Press", targetSets: 3, targetReps: "10-12" },
-        { name: "Romanian Deadlift", targetSets: 3, targetReps: "8-10" },
-        { name: "Leg Curls", targetSets: 3, targetReps: "10-12" },
-        { name: "Calf Raises", targetSets: 3, targetReps: "15-20" },
-        { name: "Walking Lunges", targetSets: 3, targetReps: "10/side" }
+        { name: "Barbell Squat", targetSets: 4, targetReps: "8-10" },
+        { name: "Machine Leg Press", targetSets: 3, targetReps: "10-12" },
+        { name: "Barbell Romanian Deadlift", targetSets: 3, targetReps: "8-10" },
+        { name: "Seated Leg Curl", targetSets: 3, targetReps: "10-12" },
+        { name: "Standing Calf Raise (Machine)", targetSets: 3, targetReps: "15-20" },
+        { name: "Dumbbell Walking Lunges", targetSets: 3, targetReps: "10/side" }
       ]
     }
   ];

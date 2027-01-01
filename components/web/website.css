@@ -218,9 +218,11 @@ html.dark .website-redesign { --web-bg:#111a20; --web-paper:#1a262d; --web-ink:#
 .website-redesign .web-section-heading h2 { font-size: 1.3rem; letter-spacing: -.04em; margin-top: 8px; font-weight: 650; }
 .website-redesign .web-icon-button { border: 1px solid var(--web-line); border-radius: 50%; font-size: 1.35rem; }
 .website-redesign .web-exercise-preview { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin-bottom: 16px; }
-.website-redesign .web-exercise-preview button { min-width: 0; border: 1px solid var(--web-line); border-radius: 8px; overflow: hidden; text-align: start; }
-.website-redesign .web-exercise-preview img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #fff; mix-blend-mode: normal; }
-.website-redesign .web-exercise-preview button > span { display: flex; justify-content: space-between; padding: 10px; font-size: .72rem; font-weight: 650; }
+.website-redesign .web-exercise-preview button { min-width: 0; border: 1px solid var(--web-line); border-radius: 8px; overflow: hidden; text-align: start; background: var(--web-paper); }
+.website-redesign .web-exercise-preview .web-preview-art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; aspect-ratio: 1; background: var(--web-soft); color: var(--web-green); }
+.website-redesign .web-exercise-preview .web-preview-art svg { width: 34px; height: 34px; }
+.website-redesign .web-exercise-preview .web-preview-art small { font-size: .68rem; font-weight: 800; letter-spacing: .12em; color: var(--web-muted); }
+.website-redesign .web-exercise-preview button > span:last-child { display: flex; justify-content: space-between; padding: 10px; font-size: .72rem; font-weight: 650; }
 .website-redesign .web-empty { padding: 6px 0 20px; max-width: 300px; }
 .website-redesign .web-empty > span { display: flex; align-items: center; justify-content: center; height: 40px; width: 40px; background: var(--web-soft); border-radius: 50%; font-size: 1.5rem; }
 .website-redesign .web-empty h3 { margin: 14px 0 7px; font-weight: 650; }

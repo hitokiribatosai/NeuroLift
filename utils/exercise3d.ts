@@ -1,7 +1,5 @@
 import { Language } from '../types';
-import { getEnglishExerciseName } from './exerciseData';
-import media2d from './exerciseMedia.json';
-import media3d from './exercise3dMedia.json';
+import { EXERCISE_CATALOG, getCatalogExercise, CatalogMistake, CatalogMuscle } from './exerciseData';
 
 export const TALKTOFIT_REVISION = '8fc05f3660be8f147a9da154aa6e653af374ee83';
 
@@ -11,16 +9,8 @@ const configuredUrl = (import.meta.env?.VITE_3D_DATA_URL as string | undefined)?
 
 export const TALKTOFIT_DATA_URL = configuredUrl ? configuredUrl.replace(/\/$/, '') : DEFAULT_TALKTOFIT_DATA_URL;
 
-export interface Exercise3DMuscle {
-  name: string;
-  share: number;
-}
-
-export interface Exercise3DMistake {
-  id: string;
-  label: string;
-  region: string;
-}
+export type Exercise3DMuscle = CatalogMuscle;
+export type Exercise3DMistake = CatalogMistake;
 
 export interface Exercise3DEntry {
   id: string;
@@ -29,19 +19,19 @@ export interface Exercise3DEntry {
   mistakes: Exercise3DMistake[];
 }
 
-const catalog3d = media3d as Record<string, Exercise3DEntry>;
-const totalDemonstratedCount = new Set([
-  ...Object.keys(media2d),
-  ...Object.keys(catalog3d),
-]).size;
-
 export function getExercise3D(name: string): Exercise3DEntry | null {
-  const englishName = getEnglishExerciseName(name);
-  return Object.hasOwn(catalog3d, englishName) ? catalog3d[englishName] : null;
+  const entry = getCatalogExercise(name);
+  if (!entry) return null;
+  return {
+    id: entry.id,
+    sourceName: entry.en,
+    muscles: entry.muscles,
+    mistakes: entry.mistakes,
+  };
 }
 
 export function getTotalDemonstratedCount(): number {
-  return totalDemonstratedCount;
+  return EXERCISE_CATALOG.length;
 }
 
 const MUSCLE_LABELS: Record<string, Record<Language, string>> = {
@@ -58,10 +48,12 @@ const MUSCLE_LABELS: Record<string, Record<Language, string>> = {
   'Hip Flexors': { en: 'Hip Flexors', fr: 'Fléchisseurs de hanche', ar: 'مثنيات الورك' },
   Lats: { en: 'Lats', fr: 'Dorsaux', ar: 'اللاتس' },
   'Lower Back': { en: 'Lower Back', fr: 'Lombaires', ar: 'أسفل الظهر' },
+  Neck: { en: 'Neck', fr: 'Cou', ar: 'الرقبة' },
   Obliques: { en: 'Obliques', fr: 'Obliques', ar: 'المائلة' },
   Quads: { en: 'Quads', fr: 'Quadriceps', ar: 'الفخذ الأمامي' },
   'Rear Delts': { en: 'Rear Delts', fr: 'Deltoïdes postérieurs', ar: 'الكتف الخلفي' },
   'Side Delts': { en: 'Side Delts', fr: 'Deltoïdes latéraux', ar: 'الكتف الجانبي' },
+  Tibialis: { en: 'Tibialis', fr: 'Tibial antérieur', ar: 'الظنبوبية الأمامية' },
   Traps: { en: 'Traps', fr: 'Trapèzes', ar: 'الترابيس' },
   Triceps: { en: 'Triceps', fr: 'Triceps', ar: 'الترايسبس' },
   'Upper Back': { en: 'Upper Back', fr: 'Haut du dos', ar: 'أعلى الظهر' },

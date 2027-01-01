@@ -14,15 +14,15 @@ test('workout guide keeps selections across muscle groups', async ({ page }) => 
   await page.locator('.web-workout-picker').getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByRole('button', { name: /Select Exercises/ }).click();
   await expect(page.getByRole('heading', { name: 'Add the movements you want' })).toBeVisible();
-  await page.getByText('Incline Dumbbell Press', { exact: true }).click();
+  await page.getByText('Dumbbell Incline Bench Press', { exact: true }).click();
   await page.locator('.web-workout-picker > .web-mobile-filters').click();
   await page.getByRole('group', { name: 'Muscle group' }).getByRole('button', { name: 'Back', exact: true }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
-  await page.getByText('Pull-ups', { exact: true }).click();
+  await page.getByText('Pull Ups', { exact: true }).click();
   await expect(page.locator('.web-selection-actions').getByText('Selected exercises: 2')).toBeVisible();
   await page.getByRole('button', { name: /Start Session/ }).click();
   await expect(page.getByRole('heading', { name: 'Record a real set' })).toBeVisible();
-  expect(await page.evaluate(() => JSON.parse(JSON.parse(localStorage.getItem('neuroLift_workspace_guest')!).data.neuroLift_tracker_selected_exercises))).toEqual(expect.arrayContaining(['Incline Dumbbell Press', 'Pull-ups']));
+  expect(await page.evaluate(() => JSON.parse(JSON.parse(localStorage.getItem('neuroLift_workspace_guest')!).data.neuroLift_tracker_selected_exercises))).toEqual(expect.arrayContaining(['Dumbbell Incline Bench Press', 'Pull Ups']));
 });
 
 for (const width of [360, 820, 1440]) test(`Arabic tour fits at ${width}px with large text and reduced motion`, async ({ page }) => {

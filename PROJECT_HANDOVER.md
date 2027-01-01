@@ -1,6 +1,24 @@
 # NeuroLift project handover
 
-Last reviewed: **2026-12-31**. Read `AGENTS.md` first on recovery.
+Last reviewed: **2027-01-01**. Read `AGENTS.md` first on recovery.
+
+### Replaced catalog with full 684 TalktoFit 3D exercises + science-backed ordering + native builds 27/25 — 2027-01-01
+
+Replaced the 231 legacy exercises and all bundled 2D `free-exercise-db` photos with the complete **684-exercise** catalog from `cihataykas/talktofit-3d-exercises@8fc05f3660be8f147a9da154aa6e653af374ee83` across web, Android, and iOS:
+
+- **Unified catalog (`utils/exerciseCatalog.json`, `utils/exerciseData.ts`, `utils/exercise3d.ts`):** All 684 TalktoFit exercises organized into NeuroLift's 7 groups (`Chest`, `Back`, `Shoulders`, `Legs`, `Arms`, `Core`, `Cardio` including `Mobility` and `Obliques`), natural anatomy subgroup order (`Upper Chest → Middle Chest → Lower Chest`, `Lats → Mid Back → Upper Back → Lower Back`, etc.), 5 equipment buckets, localized `en`/`fr`/`ar` labels, and all 22 unique muscle labels localized in EN/FR/AR. Added `utils/legacyExerciseAliases.json` so older saved workouts/templates/notifications still resolve muscle groups and matching 3D demos.
+- **Science-backed organization (`utils/exerciseEvidence.ts`, `utils/translations.ts`, `ProgramPlanner.tsx`, `TrackerSelection.tsx`):** Expanded to **18** peer-reviewed PubMed-backed exercises across Chest (`Barbell Incline Bench Press`, `Barbell Bench Press`, `Push Up`), Back (`Lat Pulldown`, `Wide-Grip Lat Pulldown`), Shoulders (`Dumbbell Lateral Raise`, `Leaning Cable Lateral Raise`), Legs (`Barbell Squat`, `Barbell Hip Thrust`, `Seated Leg Curl`, `Lying Leg Curl`, `Standing Calf Raise (Machine)`, `Seated Calf Raise`, `Bodyweight Squat`, `Dumbbell Goblet Squat`), and Arms (`Cable Rope Overhead Tricep Extension`, `Dumbbell Preacher Curl`, `Barbell Curl`). Direct studies sort first, related movements second, then alphabetical in both the catalog and Library; research badges also show in the workout exercise picker.
+- **Pure-3D cleanup (`ExerciseDemo.tsx`, `Exercise3DViewer.tsx`, `WebExperience.tsx`, `website.css`, `demoData.ts`):** Deleted all 256 legacy `public/exercises/*.jpg` photos, `public/exercises/LICENSE.txt`, `utils/exerciseMedia.json`, `utils/exercise3dMedia.json`, `scripts/import-exercise-media.mjs`, and `tests/unit/media.test.ts`. Replaced Home preview photos and Library card thumbnails with crisp 3D wireframe tiles. Kept both MIT licenses in `public/exercises/talktofit/`.
+- **Web verification:** `npm run check` passed (typecheck, lint, **19/19** unit files / **66/66** tests, production build — SW precache shrunk from **256 → 29** built files). Playwright Chromium across 8 specs (`exercise-3d`, `exercise-picker`, `website`, `tour`, `gym-flow`, `refinements`, `pwa`, `website-alignment`): **74/74 passed** (71 on first pass, 3 fixed after restoring natural subgroup order & `.first()` on duplicate study citation links, then **33/33** rerun passed). Home and Library screenshots visually verified.
+- **Native builds (previous 26/24 deleted):**
+  - **Android 1.3.24 / versionCode 27** (`builds/android/NeuroLift-1.3.24-build27-android-test.apk`, **20,759,965 bytes / 20.8 MB**, down ~14.5 MB from 35.3 MB; debug-signed test APK, release web assets, HTTPS preview API):
+    SHA-256: `224724706d987eb7a4fea1d83db8442f6bd5fe413cc4e3080a5445b740cb6aa7`.
+    Verified `android release asset checks passed`, `native-build.json`, `Exercise3DViewer-rOe8_nr1.js`, `talktofit/LICENSE.txt`, and `0` exercise `.jpg` files.
+  - **iOS 1.3.24 / build 25** (`builds/ios/NeuroLift-1.3.24-build25-ios-simulator.app`, unsigned Debug simulator app built on Xcode 26.5):
+    App executable SHA-256: `2e3f1a9e0039b1dd3a60396d73fa275ec52935db670e8a0b9fad7da3ceebef79`.
+    Verified `ios release asset checks passed`, `Info.plist` (`1.3.24` / `25`), `native-build.json`, `Exercise3DViewer-rOe8_nr1.js`, `talktofit/LICENSE.txt`, and `0` exercise `.jpg` files.
+- **Not tested / preserved:** Physical Android/iPhone installation and runtime testing remain separate. Pre-existing uncommitted `contexts/ClockContext.tsx` and `hooks/useDurableClock.ts` remain untouched and unstaged.
+- Checkpoint: `checkpoint-2027-01-01-talktofit-684-catalog`.
 
 ### Native builds 26/24 (3D viewer + removed SVG drawings) — 2026-12-31
 
@@ -618,8 +636,8 @@ All local builds now live in the git-ignored `builds/` folder of the working che
 
 | Platform | Current build | Path | Notes |
 | --- | --- | --- | --- |
-| Android | 1.3.23 / 26 (debug-signed test APK, HTTPS preview API) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/android/NeuroLift-1.3.23-build26-android-test.apk` | SHA-256 `8dfab74e8c77016b59024f89b241742dba2bcdebbd7aaeab5b91409dc4c4ed06`. Includes TalktoFit 3D viewer and `workout-guide` SVG removal. |
-| iOS | 1.3.23 / 24 (unsigned Debug **simulator** app) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/ios/NeuroLift-1.3.23-build24-ios-simulator.app` | Executable SHA-256 `860bd97d1bb399c512f5d4719c80db6d42d748590b1fa1a38c5fc26c8f53ab5b`. Simulator only; use Xcode with your own team for devices. |
+| Android | 1.3.24 / 27 (debug-signed test APK, HTTPS preview API) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/android/NeuroLift-1.3.24-build27-android-test.apk` | SHA-256 `224724706d987eb7a4fea1d83db8442f6bd5fe413cc4e3080a5445b740cb6aa7` (20.8 MB). Full 684 TalktoFit 3D catalog + 18 science-backed exercises; legacy 2D photos removed. |
+| iOS | 1.3.24 / 25 (unsigned Debug **simulator** app) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/ios/NeuroLift-1.3.24-build25-ios-simulator.app` | Executable SHA-256 `2e3f1a9e0039b1dd3a60396d73fa275ec52935db670e8a0b9fad7da3ceebef79`. Simulator only; full 684 TalktoFit 3D catalog. Use Xcode with your own team for devices. |
 
 Cleanup done 2026-10-13: deleted 13 older APKs from the old Codex `outputs/` folder and the Xcode derived-data folders `work/ios-rest-build` and `work/ios-tour-build` (~1.5 GB). APK paths in older sections below are historical and those files no longer exist. Use an Xcode derived-data path under `builds/` (or the default DerivedData) for future iOS builds, then copy only the final `.app` into `builds/ios/`.
 

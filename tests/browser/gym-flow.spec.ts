@@ -1,5 +1,5 @@
 import { test, expect, Page } from '@playwright/test';
-const names = ['Incline Dumbbell Press', 'Dumbbell Incline Fly', 'Incline Hammer Strength Press'];
+const names = ['Dumbbell Incline Bench Press', 'Dumbbell Incline Chest Fly', 'Incline Machine Chest Press'];
 async function seed(page: Page, platform: string, phase = 'active') {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(({ platform, phase, names }) => {
@@ -98,8 +98,8 @@ for (const platform of ['web', 'android', 'ios']) {
     await search.fill('curl');
     await expect(page.getByText('No exercises found', { exact: true })).toBeVisible();
     await search.fill('press');
-    await expect(page.getByText('Incline Dumbbell Press', { exact: true }).first()).toBeVisible();
-    await expect(page.getByText('Dumbbell Shoulder Press', { exact: true })).toHaveCount(0);
+    await expect(page.getByText('Dumbbell Incline Bench Press', { exact: true }).first()).toBeVisible();
+    await expect(page.getByText('Dumbbell Seated Overhead Press', { exact: true })).toHaveCount(0);
   });
   test(`${platform}: swipe keeps scroll and completed sets`, async ({ page }) => {
     await seed(page, platform);

@@ -46,8 +46,6 @@ export interface Exercise3DViewerProps {
   entry: Exercise3DEntry;
   englishName: string;
   displayName: string;
-  has2dFallback: boolean;
-  onSwitchTo2d?: () => void;
   onLoadFailed: () => void;
 }
 
@@ -55,8 +53,6 @@ export default function Exercise3DViewer({
   entry,
   englishName,
   displayName,
-  has2dFallback,
-  onSwitchTo2d,
   onLoadFailed,
 }: Exercise3DViewerProps) {
   const { language } = useLanguage();
@@ -309,16 +305,6 @@ export default function Exercise3DViewer({
             {c('demo_3d_female')}
           </button>
         </div>
-
-        {has2dFallback && onSwitchTo2d && (
-          <button
-            type="button"
-            onClick={onSwitchTo2d}
-            className={`${chipBase} ${chipInactive} ms-auto`}
-          >
-            {c('demo_2d_view')}
-          </button>
-        )}
       </div>
 
       {entry.muscles.length > 0 && (
