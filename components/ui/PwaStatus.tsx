@@ -1,17 +1,76 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useCopy } from '../../hooks/useCopy';
+import {
+  activatePwaUpdate,
+  getPendingPwaUpdate,
+  isPwaUnavailable,
+} from '../../utils/sw-registration';
+
 export function PwaStatus() {
- const [update, setUpdate] = useState<ServiceWorkerRegistration | null>(null);
- const [failed, setFailed] = useState(false);
- useEffect(() => {
-  const found = (e: Event) => setUpdate((e as CustomEvent<ServiceWorkerRegistration>).detail);
-  const error = () => setFailed(true);
-  window.addEventListener('pwa-update', found); window.addEventListener('pwa-unavailable', error);
-  return () => {window.removeEventListener('pwa-update', found); window.removeEventListener('pwa-unavailable', error);};
- }, []);
- if (failed) return <p className="fixed top-20 left-4 right-4 z-40 bg-amber-100 text-amber-950 p-2 text-center text-sm" role="status">Offline app download failed. Reconnect and reload to try again.</p>;
- if (!update) return null;
- return <button className="fixed top-20 left-4 right-4 z-40 bg-teal-100 surface-accent text-teal-950 surface-green p-2 text-sm rounded-lg" onClick={() => {
-  navigator.serviceWorker.addEventListener('controllerchange', () => window.location.reload(), {once:true});
-  update.waiting?.postMessage('ACTIVATE_UPDATE');
- }}>Update ready — save any open form, then tap to reload</button>;
+  const c = useCopy();
+  const [update, setUpdate] = useState<ServiceWorkerRegistration | null>(() => getPendingPwaUpdate());
+  const [failed, setFailed] = useState(() => isPwaUnavailable());
+  const [activating, setActivating] = useState(false);
+  const activatingRef = useRef(false);
+
+  useEffect(() => {
+    const found = (e: Event) => {
+      setUpdate((e as CustomEvent<ServiceWorkerRegistration>).detail);
+      setFailed(false);
+      setActivating(false);
+      activatingRef.current = false;
+    };
+    const error = () => setFailed(true);
+
+    window.addEventListener('pwa-update', found);
+    window.addEventListener('pwa-unavailable', error);
+
+    const queued = getPendingPwaUpdate();
+    if (queued) setUpdate(queued);
+    else if (typeof navigator !== 'undefined' && navigator.serviceWorker?.getRegistration) {
+      navigator.serviceWorker
+        .getRegistration()
+        .then((reg) => {
+          if (reg?.waiting) setUpdate(reg);
+        })
+        .catch(() => {});
+    }
+
+    return () => {
+      window.removeEventListener('pwa-update', found);
+      window.removeEventListener('pwa-unavailable', error);
+    };
+  }, []);
+
+  if (failed) {
+    return (
+      <p
+        className="fixed top-20 inset-x-4 z-50 rounded-lg bg-amber-100 p-2.5 text-center text-sm font-medium text-amber-950 shadow-sm"
+        role="status"
+      >
+        {c('pwa_download_failed')}
+      </p>
+    );
+  }
+
+  if (!update) return null;
+
+  return (
+    <button
+      type="button"
+      disabled={activating}
+      className="fixed top-20 inset-x-4 z-50 rounded-lg border border-zinc-900/20 surface-accent p-2.5 text-center text-sm font-bold shadow-md disabled:opacity-70"
+      onClick={() => {
+        if (activatingRef.current) return;
+        activatingRef.current = true;
+        setActivating(true);
+        if (!activatePwaUpdate(update)) {
+          activatingRef.current = false;
+          setActivating(false);
+        }
+      }}
+    >
+      {c('pwa_update_ready')}
+    </button>
+  );
 }

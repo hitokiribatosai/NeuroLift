@@ -16,6 +16,7 @@ test('684 TalktoFit exercises are organized, localized, science-prioritized, and
   const validGroups = new Set(['Chest', 'Back', 'Shoulders', 'Legs', 'Arms', 'Core', 'Cardio']);
   const validEquipment = new Set(['dumbbells', 'barbells', 'cables', 'bodyweight', 'machines']);
 
+  const forbiddenFr = /\b(the|with|and|to|over|behind|from|under|into|out|up|down|of|on|in|at|for|press|row|bench|rope|plate|towel|wall|hip|knee|shoulder|elbow|wrist|neck|feet|foot|heel|heels|toe|toes|chest|side|high|low|elevated|reverse|inverted|forward|lateral|hold|carry|twist|swing|throw|kick|drive|step|hop|swim|ride|roll|rock|tap|hug|bent|straight|prone|supine|seated|standing|kneeling|lying|laying|leaning|hanging|deficit|eccentric|isometric|plyometric|loaded|weighted|banded|single|two|one|bar)\b/i;
   for (const entry of catalog) {
     expect(ids.has(entry.id)).toBe(false);
     expect(enNames.has(entry.en)).toBe(false);
@@ -24,6 +25,11 @@ test('684 TalktoFit exercises are organized, localized, science-prioritized, and
 
     expect(entry.fr.length).toBeGreaterThan(0);
     expect(entry.ar.length).toBeGreaterThan(0);
+    expect(entry.ar).not.toMatch(/[A-Za-z]/);
+    const frWithoutLoanwords = entry.fr
+      .toLowerCase()
+      .replace(/\b(hip thrust|pull-over|face pull|bird dog|floor press|good morning|leg curl|step-up|chin-up|push-up)\b/g, '');
+    expect(frWithoutLoanwords).not.toMatch(forbiddenFr);
     expect(validGroups.has(entry.group)).toBe(true);
     expect(entry.subGroup.length).toBeGreaterThan(0);
     expect(validEquipment.has(entry.equipment)).toBe(true);

@@ -57,8 +57,8 @@ Choose your Apple development team in Xcode and manage distribution signing
 through your Apple account. The repository does not include signing credentials.
 Existing app ID com.neurolift.app is preserved; confirm ownership before launch.
 
-App version (2027-01-01): Android 1.3.24 / versionCode 27 (`android/app/build.gradle`),
-iOS 1.3.24 / build 25 (`project.pbxproj`). Increase build numbers for uploads.
+App version (2027-01-02): Android 1.3.25 / versionCode 28 (`android/app/build.gradle`),
+iOS 1.3.25 / build 26 (`project.pbxproj`). Increase build numbers for uploads.
 Workout notifications: see `docs/android-workout-notifications.md` and
 `docs/IOS-REST-NOTIFICATIONS.md`.
 The privacy manifest includes filesystem timestamp access for backup export.

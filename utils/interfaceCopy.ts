@@ -160,6 +160,16 @@ export const interfaceCopy = {
     "fr": "Animation 3D interactive. Faites pivoter pour observer le mouvement.",
     "ar": "حركة ثلاثية الأبعاد تفاعلية. اسحب لمعاينة الأداء من أي زاوية."
   },
+  "pwa_update_ready": {
+    "en": "Update ready — save any open form, then tap to reload",
+    "fr": "Mise à jour prête — enregistrez vos saisies, puis appuyez pour recharger",
+    "ar": "التحديث جاهز — احفظ أي نموذج مفتوح ثم اضغط لإعادة التحميل"
+  },
+  "pwa_download_failed": {
+    "en": "Offline app download failed. Reconnect and reload to try again.",
+    "fr": "Échec du téléchargement hors ligne. Reconnectez-vous et rechargez.",
+    "ar": "تعذر تنزيل التطبيق للعمل دون اتصال. أعد الاتصال وحمّل الصفحة مجدداً."
+  },
   "images_not_yet_available": {
     "en": "Images not yet available",
     "fr": "Images non disponibles",

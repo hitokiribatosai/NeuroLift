@@ -1,6 +1,20 @@
 # NeuroLift project handover
 
-Last reviewed: **2027-01-01**. Read `AGENTS.md` first on recovery.
+Last reviewed: **2027-01-02**. Read `AGENTS.md` first on recovery.
+
+### PWA update-banner race fix, FR/AR catalog polish, and native builds 28/26 — 2027-01-02
+
+- **PWA update prompt race (`utils/sw-registration.ts`, `components/ui/PwaStatus.tsx`, `utils/interfaceCopy.ts`, `tests/unit/pwaStatus.test.tsx`):** Queued waiting service-worker state (`getPendingPwaUpdate()`, `isPwaUnavailable()`, `activatePwaUpdate()`) and checked `navigator.serviceWorker.getRegistration()` on mount so updates that finish before React mounts always render the reload banner. Added throttled (60 s) `visibilitychange` update checks, localized EN/FR/AR banner text (`pwa_update_ready`, `pwa_download_failed`), explicit `surface-accent` styling, and a synchronous `activatingRef` double-click guard (caught by the new unit test).
+- **French & Arabic translation polish (`utils/exerciseCatalog.json`, `tests/unit/media3d.test.ts`):** Polished all **684** `fr` and `ar` exercise names — **0** Latin letters left in Arabic and **0** forbidden untranslated English words left in French (allowing standard gym loanwords like `hip thrust`, `leg curl`, `pull-over`, `face pull`, `floor press`, `bird dog`), fixed French apostrophes/awkward phrases, and added automated assertions to `tests/unit/media3d.test.ts`.
+- **Verification:** `npm run check` passed (typecheck, lint, **20/20** unit files / **69/69** tests including `pwaStatus.test.tsx` and strengthened `media3d.test.ts`, production build — 29 precached web files). Playwright Chromium across 7 specs (`exercise-3d`, `exercise-picker`, `website`, `pwa`, `website-alignment`, `refinements`, `rtl`): **45/45 passed**.
+- **Native builds (previous 27/25 deleted):**
+  - **Android 1.3.25 / versionCode 28** (`builds/android/NeuroLift-1.3.25-build28-android-test.apk`, **20,765,405 bytes / 20.8 MB**, debug-signed test APK, release web assets, HTTPS preview API):
+    SHA-256: `75bdbe9b66c3393e4df4353c7f01b5c621257ba5fe2b2a6b15074a366e6a4a6b`.
+  - **iOS 1.3.25 / build 26** (`builds/ios/NeuroLift-1.3.25-build26-ios-simulator.app`, unsigned Debug simulator app built on Xcode 26.5):
+    App executable SHA-256: `6ad55906c6559e4461f625429433cc1494ca292ce5f7f13a3cc210d87fb0e511`.
+  - Both verified with `release` assets, HTTPS preview API, and updated version numbers (`Info.plist` `1.3.25` / `26`).
+- **Not tested / preserved:** Physical Android/iPhone testing remains with the owner. Pre-existing uncommitted `contexts/ClockContext.tsx` and `hooks/useDurableClock.ts` remain untouched and unstaged.
+- Checkpoint: `checkpoint-2027-01-02-pwa-update-and-i18n-polish`.
 
 ### Replaced catalog with full 684 TalktoFit 3D exercises + science-backed ordering + native builds 27/25 — 2027-01-01
 
@@ -636,8 +650,8 @@ All local builds now live in the git-ignored `builds/` folder of the working che
 
 | Platform | Current build | Path | Notes |
 | --- | --- | --- | --- |
-| Android | 1.3.24 / 27 (debug-signed test APK, HTTPS preview API) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/android/NeuroLift-1.3.24-build27-android-test.apk` | SHA-256 `224724706d987eb7a4fea1d83db8442f6bd5fe413cc4e3080a5445b740cb6aa7` (20.8 MB). Full 684 TalktoFit 3D catalog + 18 science-backed exercises; legacy 2D photos removed. |
-| iOS | 1.3.24 / 25 (unsigned Debug **simulator** app) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/ios/NeuroLift-1.3.24-build25-ios-simulator.app` | Executable SHA-256 `2e3f1a9e0039b1dd3a60396d73fa275ec52935db670e8a0b9fad7da3ceebef79`. Simulator only; full 684 TalktoFit 3D catalog. Use Xcode with your own team for devices. |
+| Android | 1.3.25 / 28 (debug-signed test APK, HTTPS preview API) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/android/NeuroLift-1.3.25-build28-android-test.apk` | SHA-256 `75bdbe9b66c3393e4df4353c7f01b5c621257ba5fe2b2a6b15074a366e6a4a6b` (20.8 MB). Full 684 TalktoFit 3D catalog, polished FR/AR names, PWA update-banner fix. |
+| iOS | 1.3.25 / 26 (unsigned Debug **simulator** app) | `/Users/rahalabdelilah/Desktop/NeuroLift/builds/ios/NeuroLift-1.3.25-build26-ios-simulator.app` | Executable SHA-256 `6ad55906c6559e4461f625429433cc1494ca292ce5f7f13a3cc210d87fb0e511`. Simulator only; full 684 TalktoFit 3D catalog with polished FR/AR names. |
 
 Cleanup done 2026-10-13: deleted 13 older APKs from the old Codex `outputs/` folder and the Xcode derived-data folders `work/ios-rest-build` and `work/ios-tour-build` (~1.5 GB). APK paths in older sections below are historical and those files no longer exist. Use an Xcode derived-data path under `builds/` (or the default DerivedData) for future iOS builds, then copy only the final `.app` into `builds/ios/`.
 
